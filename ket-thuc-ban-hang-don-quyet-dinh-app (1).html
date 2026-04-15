@@ -1,0 +1,2348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kết Thúc Bán Hàng – Đòn Quyết Định | Brian Tracy</title>
+<style>
+/* ============================================
+   CSS VARIABLES & THEME SYSTEM
+   ============================================ */
+:root {
+  --navy: #0B1D3A;
+  --navy-light: #132D54;
+  --navy-mid: #1A3A6B;
+  --white: #FFFFFF;
+  --gray-50: #F7F8FA;
+  --gray-100: #EEF0F4;
+  --gray-200: #D8DCE4;
+  --gray-300: #B0B8C8;
+  --gray-400: #8892A4;
+  --gray-500: #5E6A7E;
+  --gray-600: #3D4A5E;
+  --gray-700: #2A3448;
+  --gray-800: #1C2536;
+  --orange: #E8722A;
+  --orange-light: #F09050;
+  --orange-dark: #C45E1E;
+  --green: #2EAF6E;
+  --green-light: #3FCC85;
+  --red: #E04848;
+  --blue: #3A8FDE;
+  --gold: #E8A830;
+
+  /* Theme tokens */
+  --bg-primary: var(--gray-50);
+  --bg-secondary: var(--white);
+  --bg-card: var(--white);
+  --bg-sidebar: var(--navy);
+  --bg-header: var(--navy);
+  --text-primary: var(--gray-800);
+  --text-secondary: var(--gray-500);
+  --text-heading: var(--navy);
+  --text-inverse: var(--white);
+  --text-sidebar: rgba(255,255,255,0.85);
+  --text-sidebar-active: var(--white);
+  --border: var(--gray-200);
+  --shadow-sm: 0 1px 3px rgba(11,29,58,0.06);
+  --shadow-md: 0 4px 12px rgba(11,29,58,0.08);
+  --shadow-lg: 0 8px 30px rgba(11,29,58,0.12);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #0D1117;
+  --bg-secondary: #161B22;
+  --bg-card: #1C2230;
+  --bg-sidebar: #0A0F18;
+  --bg-header: #0A0F18;
+  --text-primary: #E2E8F0;
+  --text-secondary: #8B95A8;
+  --text-heading: #F0F4F8;
+  --text-inverse: var(--white);
+  --text-sidebar: rgba(255,255,255,0.7);
+  --text-sidebar-active: var(--white);
+  --border: #2D3548;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+  --shadow-lg: 0 8px 30px rgba(0,0,0,0.4);
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+@font-face {
+  font-family: 'SystemDisplay';
+  src: local('Segoe UI'), local('Helvetica Neue'), local('Arial');
+}
+
+html { font-size: 15px; scroll-behavior: smooth; }
+
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.65;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* ============================================
+   LAYOUT: SIDEBAR + MAIN
+   ============================================ */
+.app-layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 270px;
+  min-width: 270px;
+  background: var(--bg-sidebar);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+
+.sidebar-brand {
+  padding: 24px 22px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-brand h1 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+
+.sidebar-brand .brand-sub {
+  font-size: 0.72rem;
+  color: var(--orange);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+
+.sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 0;
+}
+
+.sidebar-nav::-webkit-scrollbar { width: 3px; }
+.sidebar-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+
+.nav-section-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 16px 22px 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 22px;
+  cursor: pointer;
+  color: var(--text-sidebar);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: all var(--transition);
+  border-left: 3px solid transparent;
+  text-decoration: none;
+}
+
+.nav-item:hover {
+  background: rgba(255,255,255,0.06);
+  color: var(--white);
+}
+
+.nav-item.active {
+  background: rgba(232,114,42,0.12);
+  color: var(--orange);
+  border-left-color: var(--orange);
+  font-weight: 600;
+}
+
+.nav-item .nav-icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.nav-item .nav-badge {
+  margin-left: auto;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+
+/* Theme toggle in sidebar */
+.sidebar-footer {
+  padding: 16px 22px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--text-sidebar);
+  font-size: 0.82rem;
+  padding: 8px 0;
+  transition: color var(--transition);
+}
+
+.theme-toggle:hover { color: var(--white); }
+
+.theme-switch {
+  width: 40px;
+  height: 22px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 11px;
+  position: relative;
+  transition: background var(--transition);
+}
+
+.theme-switch::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--white);
+  border-radius: 50%;
+  top: 3px;
+  left: 3px;
+  transition: transform var(--transition);
+}
+
+[data-theme="dark"] .theme-switch {
+  background: var(--orange);
+}
+
+[data-theme="dark"] .theme-switch::after {
+  transform: translateX(18px);
+}
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.main-content::-webkit-scrollbar { width: 6px; }
+.main-content::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
+[data-theme="dark"] .main-content::-webkit-scrollbar-thumb { background: var(--gray-600); }
+
+.page-section {
+  display: none;
+  padding: 40px 48px;
+  max-width: 1100px;
+  margin: 0 auto;
+  animation: fadeIn 0.35s ease;
+}
+
+.page-section.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   TYPOGRAPHY & COMPONENTS
+   ============================================ */
+.page-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-heading);
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+
+.page-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 8px;
+}
+
+.card-desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Tags */
+.tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.03em;
+}
+
+.tag-orange { background: rgba(232,114,42,0.12); color: var(--orange); }
+.tag-green { background: rgba(46,175,110,0.12); color: var(--green); }
+.tag-blue { background: rgba(58,143,222,0.12); color: var(--blue); }
+.tag-navy { background: rgba(11,29,58,0.08); color: var(--navy); }
+[data-theme="dark"] .tag-navy { background: rgba(255,255,255,0.08); color: var(--gray-300); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-decoration: none;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--orange);
+  color: var(--white);
+}
+.btn-primary:hover { background: var(--orange-dark); transform: translateY(-1px); }
+
+.btn-secondary {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { border-color: var(--orange); color: var(--orange); }
+
+.btn-sm { padding: 6px 14px; font-size: 0.8rem; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 6px 12px;
+}
+.btn-ghost:hover { color: var(--orange); }
+
+/* Progress bar */
+.progress-bar {
+  height: 6px;
+  background: var(--bg-primary);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--orange), var(--orange-light));
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+/* Stat cards */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--orange);
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Accordion */
+.accordion-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.accordion-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.accordion-header:hover { background: rgba(232,114,42,0.04); }
+
+.accordion-header .acc-num {
+  width: 32px;
+  height: 32px;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 0.82rem;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.accordion-header .acc-title {
+  flex: 1;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-heading);
+}
+
+.accordion-header .acc-arrow {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  transition: transform var(--transition);
+}
+
+.accordion-item.open .acc-arrow { transform: rotate(180deg); }
+
+.accordion-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.accordion-item.open .accordion-body {
+  max-height: 2000px;
+}
+
+.accordion-content {
+  padding: 0 22px 22px;
+  border-top: 1px solid var(--border);
+}
+
+.accordion-content p {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  margin-top: 14px;
+  line-height: 1.7;
+}
+
+.accordion-content .example-box {
+  background: rgba(232,114,42,0.06);
+  border-left: 3px solid var(--orange);
+  padding: 14px 18px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-top: 14px;
+}
+
+[data-theme="dark"] .accordion-content .example-box {
+  background: rgba(232,114,42,0.08);
+}
+
+.accordion-content .example-box strong {
+  font-size: 0.78rem;
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.accordion-content .reflect-box {
+  background: rgba(58,143,222,0.06);
+  border-left: 3px solid var(--blue);
+  padding: 14px 18px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-top: 14px;
+}
+
+[data-theme="dark"] .accordion-content .reflect-box {
+  background: rgba(58,143,222,0.08);
+}
+
+.accordion-content .reflect-box strong {
+  font-size: 0.78rem;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.accordion-content .action-list {
+  margin-top: 14px;
+  list-style: none;
+}
+
+.accordion-content .action-list li {
+  padding: 6px 0;
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.accordion-content .action-list li::before {
+  content: '✓';
+  color: var(--green);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Flashcard */
+.flashcard-container {
+  perspective: 1000px;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.flashcard {
+  width: 100%;
+  min-height: 280px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  cursor: pointer;
+}
+
+.flashcard.flipped { transform: rotateY(180deg); }
+
+.flashcard-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px;
+  text-align: center;
+}
+
+.flashcard-front {
+  background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+  color: var(--white);
+  border: 2px solid rgba(255,255,255,0.1);
+}
+
+.flashcard-front .fc-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 16px;
+}
+
+.flashcard-front .fc-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.flashcard-front .fc-hint {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 20px;
+}
+
+.flashcard-back {
+  background: var(--bg-card);
+  border: 2px solid var(--orange);
+  transform: rotateY(180deg);
+  color: var(--text-primary);
+}
+
+.flashcard-back .fc-explain {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.flashcard-back .fc-example {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-style: italic;
+  background: var(--bg-primary);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  width: 100%;
+  text-align: left;
+}
+
+.flashcard-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.flashcard-counter {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Simulator */
+.sim-scenario {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+}
+
+.sim-context {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  line-height: 1.75;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sim-question {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 18px;
+}
+
+.sim-options { display: flex; flex-direction: column; gap: 10px; }
+
+.sim-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--bg-primary);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.sim-option:hover {
+  border-color: var(--orange);
+  background: rgba(232,114,42,0.04);
+}
+
+.sim-option .opt-letter {
+  width: 28px;
+  height: 28px;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sim-option.correct {
+  border-color: var(--green);
+  background: rgba(46,175,110,0.06);
+}
+.sim-option.correct .opt-letter { background: var(--green); }
+
+.sim-option.wrong {
+  border-color: var(--red);
+  background: rgba(224,72,72,0.04);
+}
+.sim-option.wrong .opt-letter { background: var(--red); }
+
+.sim-option.disabled { pointer-events: none; opacity: 0.7; }
+
+.sim-feedback {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  display: none;
+}
+
+.sim-feedback.show { display: block; }
+
+.sim-feedback.correct-fb {
+  background: rgba(46,175,110,0.08);
+  border: 1px solid rgba(46,175,110,0.2);
+  color: var(--text-primary);
+}
+
+.sim-feedback.wrong-fb {
+  background: rgba(224,72,72,0.06);
+  border: 1px solid rgba(224,72,72,0.15);
+  color: var(--text-primary);
+}
+
+/* Mistakes */
+.mistake-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+}
+
+.mistake-card:hover { box-shadow: var(--shadow-md); }
+
+.mistake-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+
+.mistake-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 8px;
+}
+
+.mistake-desc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.mistake-fix {
+  font-size: 0.83rem;
+  padding: 10px 14px;
+  background: rgba(46,175,110,0.06);
+  border-radius: var(--radius-sm);
+  color: var(--green);
+  border-left: 3px solid var(--green);
+}
+
+[data-theme="dark"] .mistake-fix {
+  background: rgba(46,175,110,0.08);
+}
+
+/* Script Builder */
+.script-editor {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.script-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  margin-bottom: 12px;
+  transition: border-color var(--transition);
+}
+
+.script-input:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+textarea.script-input {
+  min-height: 160px;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+.script-list { margin-top: 24px; }
+
+.script-item {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  margin-bottom: 12px;
+  transition: all var(--transition);
+}
+
+.script-item:hover { border-color: var(--orange); }
+
+.script-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.script-item-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-heading);
+}
+
+.script-item-date {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.script-item-body {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.script-item-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Assessment */
+.assess-question {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.assess-q-text {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-heading);
+  margin-bottom: 14px;
+}
+
+.assess-scale {
+  display: flex;
+  gap: 8px;
+}
+
+.assess-scale-btn {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: inherit;
+}
+
+.assess-scale-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+.assess-scale-btn.selected {
+  background: var(--orange);
+  color: var(--white);
+  border-color: var(--orange);
+}
+
+/* Assessment result */
+.assess-result {
+  text-align: center;
+  padding: 40px;
+}
+
+.assess-score-circle {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  border: 6px solid var(--orange);
+  background: rgba(232,114,42,0.06);
+}
+
+.assess-score-num {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--orange);
+  line-height: 1;
+}
+
+.assess-score-max {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.assess-score-label {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: 8px;
+}
+
+/* Dashboard chart placeholder */
+.chart-bar-group {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  height: 200px;
+  padding: 20px 0;
+}
+
+.chart-bar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 48px;
+  background: linear-gradient(to top, var(--orange), var(--orange-light));
+  border-radius: 4px 4px 0 0;
+  transition: height 0.8s cubic-bezier(0.4,0,0.2,1);
+  min-height: 4px;
+}
+
+.chart-bar-label {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Checklist */
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.checklist-item:last-child { border-bottom: none; }
+
+.checklist-cb {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--gray-300);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  color: transparent;
+  background: var(--bg-card);
+}
+
+.checklist-cb.checked {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+}
+
+.checklist-text {
+  font-size: 0.88rem;
+  color: var(--text-primary);
+  line-height: 1.55;
+}
+
+.checklist-text.done {
+  text-decoration: line-through;
+  color: var(--text-secondary);
+}
+
+/* Tabs - scrollable pills */
+.tab-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.tab-bar::-webkit-scrollbar { height: 3px; }
+.tab-bar::-webkit-scrollbar-thumb { background: var(--gray-300); border-radius: 3px; }
+
+.tab-btn {
+  padding: 8px 16px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: inherit;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tab-btn:hover { color: var(--text-heading); border-color: var(--orange); }
+
+.tab-btn.active {
+  color: var(--white);
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+/* Scenario real-world box */
+.realworld-box {
+  background: rgba(46,175,110,0.06);
+  border: 1px solid rgba(46,175,110,0.15);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  margin-top: 16px;
+}
+[data-theme="dark"] .realworld-box {
+  background: rgba(46,175,110,0.08);
+}
+.realworld-box .rw-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+}
+.realworld-box p {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .sidebar { width: 60px; min-width: 60px; }
+  .sidebar-brand h1, .sidebar-brand .brand-sub, .nav-item span, .nav-section-label, .nav-badge, .theme-toggle span { display: none; }
+  .nav-item { justify-content: center; padding: 12px; border-left: none; }
+  .sidebar-brand { padding: 16px 8px; text-align: center; }
+  .page-section { padding: 24px 20px; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .card-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<!-- ============================================
+     APP LAYOUT
+     ============================================ -->
+<div class="app-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <h1>Đòn Quyết Định</h1>
+      <div class="brand-sub">Brian Tracy • Sales Mastery</div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Tổng quan</div>
+      <div class="nav-item active" data-page="home" onclick="showPage('home')">
+        <span class="nav-icon">🏠</span><span>Trang chủ</span>
+      </div>
+      <div class="nav-item" data-page="dashboard" onclick="showPage('dashboard')">
+        <span class="nav-icon">📊</span><span>Dashboard</span>
+      </div>
+
+      <div class="nav-section-label">Học tập</div>
+      <div class="nav-item" data-page="core" onclick="showPage('core')">
+        <span class="nav-icon">📘</span><span>Nguyên lý cốt lõi</span>
+        <span class="nav-badge" id="coreBadge">12</span>
+      </div>
+      <div class="nav-item" data-page="action" onclick="showPage('action')">
+        <span class="nav-icon">⚡</span><span>Hành động thực chiến</span>
+      </div>
+      <div class="nav-item" data-page="flashcards" onclick="showPage('flashcards')">
+        <span class="nav-icon">🃏</span><span>Flashcards</span>
+      </div>
+
+      <div class="nav-section-label">Thực hành</div>
+      <div class="nav-item" data-page="simulator" onclick="showPage('simulator')">
+        <span class="nav-icon">🎯</span><span>Mô phỏng tình huống</span>
+        <span class="nav-badge" id="simBadge">10</span>
+      </div>
+      <div class="nav-item" data-page="mistakes" onclick="showPage('mistakes')">
+        <span class="nav-icon">⚠️</span><span>Sai lầm phổ biến</span>
+      </div>
+
+      <div class="nav-section-label">Nâng cao</div>
+      <div class="nav-item" data-page="scripts" onclick="showPage('scripts')">
+        <span class="nav-icon">📝</span><span>Kịch bản chốt sale</span>
+      </div>
+      <div class="nav-item" data-page="assess" onclick="showPage('assess')">
+        <span class="nav-icon">🏆</span><span>Tự đánh giá</span>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="theme-toggle" onclick="toggleTheme()">
+        <div class="theme-switch"></div>
+        <span>Chế độ tối</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ========== HOME ========== -->
+    <section class="page-section active" id="page-home">
+      <div class="section-label">Chào mừng</div>
+      <h2 class="page-title">Kết Thúc Bán Hàng – Đòn Quyết Định</h2>
+      <p class="page-subtitle">Ứng dụng đào tạo dựa trên cuốn sách kinh điển của Brian Tracy. Nắm vững nghệ thuật chốt sale chuyên nghiệp, xử lý phản đối và xây dựng sự tự tin trong bán hàng.</p>
+
+      <div class="stat-grid" id="homeStats">
+        <div class="stat-card">
+          <div class="stat-number" id="statTechniques">12</div>
+          <div class="stat-label">Kỹ thuật chốt sale</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="statScenarios">10</div>
+          <div class="stat-label">Tình huống mô phỏng</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="statFlashcards">15</div>
+          <div class="stat-label">Flashcards</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="statProgress">0%</div>
+          <div class="stat-label">Hoàn thành</div>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.1rem;font-weight:700;color:var(--text-heading);margin-bottom:16px;">Quy trình bán hàng</h3>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:32px;">
+        <div style="flex:1;min-width:120px;text-align:center;padding:14px 8px;background:var(--navy);color:var(--white);border-radius:var(--radius-sm);font-size:0.78rem;font-weight:600;">Xây dựng<br>quan hệ</div>
+        <div style="display:flex;align-items:center;color:var(--gray-300);font-size:1.2rem;">→</div>
+        <div style="flex:1;min-width:120px;text-align:center;padding:14px 8px;background:var(--navy-light);color:var(--white);border-radius:var(--radius-sm);font-size:0.78rem;font-weight:600;">Phân tích<br>nhu cầu</div>
+        <div style="display:flex;align-items:center;color:var(--gray-300);font-size:1.2rem;">→</div>
+        <div style="flex:1;min-width:120px;text-align:center;padding:14px 8px;background:var(--navy-mid);color:var(--white);border-radius:var(--radius-sm);font-size:0.78rem;font-weight:600;">Trình bày<br>giá trị</div>
+        <div style="display:flex;align-items:center;color:var(--gray-300);font-size:1.2rem;">→</div>
+        <div style="flex:1;min-width:120px;text-align:center;padding:14px 8px;background:var(--orange-dark);color:var(--white);border-radius:var(--radius-sm);font-size:0.78rem;font-weight:600;">Tín hiệu<br>mua</div>
+        <div style="display:flex;align-items:center;color:var(--gray-300);font-size:1.2rem;">→</div>
+        <div style="flex:1;min-width:120px;text-align:center;padding:14px 8px;background:var(--orange);color:var(--white);border-radius:var(--radius-sm);font-size:0.78rem;font-weight:600;">Xử lý<br>phản đối</div>
+        <div style="display:flex;align-items:center;color:var(--gray-300);font-size:1.2rem;">→</div>
+        <div style="flex:1;min-width:120px;text-align:center;padding:14px 8px;background:var(--green);color:var(--white);border-radius:var(--radius-sm);font-size:0.78rem;font-weight:700;">KẾT THÚC<br>BÁN HÀNG</div>
+      </div>
+
+      <h3 style="font-size:1.1rem;font-weight:700;color:var(--text-heading);margin-bottom:16px;">Vòng lặp học tập</h3>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px;">
+        <div style="flex:1;min-width:100px;text-align:center;padding:12px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:0.82rem;font-weight:600;color:var(--text-heading);">📖 Hiểu</div>
+        <div style="flex:1;min-width:100px;text-align:center;padding:12px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:0.82rem;font-weight:600;color:var(--text-heading);">👀 Quan sát</div>
+        <div style="flex:1;min-width:100px;text-align:center;padding:12px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:0.82rem;font-weight:600;color:var(--text-heading);">✍️ Thực hành</div>
+        <div style="flex:1;min-width:100px;text-align:center;padding:12px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:0.82rem;font-weight:600;color:var(--text-heading);">🎯 Mô phỏng</div>
+        <div style="flex:1;min-width:100px;text-align:center;padding:12px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:0.82rem;font-weight:600;color:var(--text-heading);">💬 Phản hồi</div>
+        <div style="flex:1;min-width:100px;text-align:center;padding:12px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:0.82rem;font-weight:600;color:var(--text-heading);">🚀 Ứng dụng</div>
+      </div>
+
+      <div class="card" style="border-left:4px solid var(--orange);">
+        <div class="card-title">💡 Triết lý cốt lõi</div>
+        <p class="card-desc" style="margin-top:8px;">"Trở ngại lớn nhất để thành công trong bán hàng chính là khả năng khiến khách hàng đưa ra quyết định. Tất cả các kỹ năng bán hàng, bao gồm cả kỹ năng kết thúc, đều có thể học và rèn luyện được." – Brian Tracy</p>
+      </div>
+    </section>
+
+    <!-- ========== CORE MESSAGES ========== -->
+    <section class="page-section" id="page-core">
+      <div class="section-label">Module 1</div>
+      <h2 class="page-title">Nguyên Lý & Kỹ Thuật Chốt Sale</h2>
+      <p class="page-subtitle">12 nguyên lý cốt lõi từ sách "Kết Thúc Bán Hàng – Đòn Quyết Định" của Brian Tracy. Nhấn vào mỗi mục để mở rộng chi tiết.</p>
+      <div id="coreAccordion"></div>
+    </section>
+
+    <!-- ========== ACTION TRANSFORMATION ========== -->
+    <section class="page-section" id="page-action">
+      <div class="section-label">Module 2</div>
+      <h2 class="page-title">Hành Động Thực Chiến</h2>
+      <p class="page-subtitle">Chuyển hóa nguyên lý thành hành động cụ thể. Đánh dấu các mục đã hoàn thành để theo dõi tiến độ.</p>
+      <div class="tab-bar" id="actionTabs"></div>
+      <div id="actionContent"></div>
+    </section>
+
+    <!-- ========== FLASHCARDS ========== -->
+    <section class="page-section" id="page-flashcards">
+      <div class="section-label">Module 4</div>
+      <h2 class="page-title">Flashcards</h2>
+      <p class="page-subtitle">Nhấn vào thẻ để lật và xem giải thích. Sử dụng các nút để di chuyển qua các thẻ.</p>
+      <div class="flashcard-container">
+        <div class="flashcard" id="flashcard" onclick="flipCard()">
+          <div class="flashcard-face flashcard-front">
+            <div class="fc-label" id="fcLabel"></div>
+            <div class="fc-title" id="fcTitle"></div>
+            <div class="fc-hint">Nhấn để lật thẻ →</div>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <div class="fc-explain" id="fcExplain"></div>
+            <div class="fc-example" id="fcExample"></div>
+          </div>
+        </div>
+      </div>
+      <div class="flashcard-nav">
+        <button class="btn btn-secondary btn-sm" onclick="prevCard()">← Trước</button>
+        <span class="flashcard-counter" id="fcCounter">1 / 15</span>
+        <button class="btn btn-secondary btn-sm" onclick="nextCard()">Sau →</button>
+      </div>
+      <div style="text-align:center;margin-top:12px;">
+        <button class="btn btn-ghost btn-sm" onclick="shuffleCards()">🔀 Xáo trộn</button>
+      </div>
+    </section>
+
+    <!-- ========== SIMULATOR ========== -->
+    <section class="page-section" id="page-simulator">
+      <div class="section-label">Module 3</div>
+      <h2 class="page-title">Mô Phỏng Tình Huống Bán Hàng</h2>
+      <p class="page-subtitle">Thực hành qua 10 tình huống thực tế. Chọn cách phản hồi phù hợp nhất.</p>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px;">
+        <span class="flashcard-counter" id="simCounter">Tình huống 1 / 10</span>
+        <div class="progress-bar" style="flex:1;">
+          <div class="progress-fill" id="simProgress" style="width:10%"></div>
+        </div>
+        <span style="font-size:0.85rem;font-weight:600;color:var(--text-secondary);" id="simScore">Điểm: 0/0</span>
+      </div>
+      <div id="simContent"></div>
+      <div style="margin-top:20px;display:flex;gap:12px;">
+        <button class="btn btn-secondary btn-sm" id="simPrevBtn" onclick="prevScenario()" style="display:none;">← Trước</button>
+        <button class="btn btn-primary btn-sm" id="simNextBtn" onclick="nextScenario()" style="display:none;">Tiếp theo →</button>
+        <button class="btn btn-primary btn-sm" id="simResetBtn" onclick="resetSimulator()" style="display:none;">🔄 Làm lại</button>
+      </div>
+    </section>
+
+    <!-- ========== COMMON MISTAKES ========== -->
+    <section class="page-section" id="page-mistakes">
+      <div class="section-label">Module 5</div>
+      <h2 class="page-title">12 Sai Lầm Phổ Biến Khi Chốt Sale</h2>
+      <p class="page-subtitle">Nhận diện và tránh những lỗi thường gặp mà người bán hàng hay mắc phải.</p>
+      <div class="card-grid" id="mistakesGrid"></div>
+    </section>
+
+    <!-- ========== SCRIPT BUILDER ========== -->
+    <section class="page-section" id="page-scripts">
+      <div class="section-label">Module 6</div>
+      <h2 class="page-title">Kịch Bản Chốt Sale Cá Nhân</h2>
+      <p class="page-subtitle">Tạo và lưu kịch bản chốt sale riêng của bạn. Dữ liệu được lưu tại trình duyệt.</p>
+      <div class="script-editor">
+        <input type="text" class="script-input" id="scriptTitle" placeholder="Tên kịch bản (VD: Chốt sale bất động sản)">
+        <select class="script-input" id="scriptType">
+          <option value="assumptive">Kết thúc giả định (Assumptive)</option>
+          <option value="alternative">Lựa chọn thay thế (Alternative)</option>
+          <option value="summary">Tổng kết (Summary)</option>
+          <option value="urgency">Khẩn cấp (Urgency)</option>
+          <option value="question">Câu hỏi (Question)</option>
+          <option value="direct">Trực tiếp (Direct)</option>
+          <option value="reverse">Ngược (Reverse)</option>
+          <option value="sharp_angle">Góc nhọn (Sharp Angle)</option>
+          <option value="chain">Mắt xích (Chain)</option>
+          <option value="other">Khác</option>
+        </select>
+        <textarea class="script-input" id="scriptBody" placeholder="Viết kịch bản chốt sale của bạn tại đây...&#10;&#10;Ví dụ:&#10;- Bối cảnh: Khách hàng đã xem demo sản phẩm&#10;- Câu mở: &quot;Anh/chị thấy tính năng nào hữu ích nhất?&quot;&#10;- Câu chốt: &quot;Nếu chúng tôi triển khai tuần này, anh/chị bắt đầu được ngay...&quot;"></textarea>
+        <button class="btn btn-primary" onclick="saveScript()">💾 Lưu kịch bản</button>
+      </div>
+      <div class="script-list" id="scriptList"></div>
+    </section>
+
+    <!-- ========== ASSESSMENT ========== -->
+    <section class="page-section" id="page-assess">
+      <div class="section-label">Module 7</div>
+      <h2 class="page-title">Tự Đánh Giá Kỹ Năng Chốt Sale</h2>
+      <p class="page-subtitle">Đánh giá mức độ tự tin của bạn trên thang 1-5 cho mỗi kỹ năng. Nhấn "Xem kết quả" khi hoàn thành.</p>
+      <div id="assessQuestions"></div>
+      <div style="text-align:center;margin-top:24px;">
+        <button class="btn btn-primary" onclick="showAssessResult()">📊 Xem kết quả</button>
+        <button class="btn btn-secondary" onclick="resetAssess()" style="margin-left:12px;">🔄 Làm lại</button>
+      </div>
+      <div id="assessResult" style="display:none;"></div>
+    </section>
+
+    <!-- ========== DASHBOARD ========== -->
+    <section class="page-section" id="page-dashboard">
+      <div class="section-label">Tổng quan</div>
+      <h2 class="page-title">Sales Competency Dashboard</h2>
+      <p class="page-subtitle">Theo dõi tiến độ học tập và kết quả thực hành của bạn.</p>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number" id="dashLearned">0</div>
+          <div class="stat-label">Kỹ thuật đã học</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="dashSimScore">0%</div>
+          <div class="stat-label">Điểm Simulator</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="dashChecklist">0%</div>
+          <div class="stat-label">Checklist hoàn thành</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="dashConfidence">–</div>
+          <div class="stat-label">Mức tự tin</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-title" style="margin-bottom:16px;">Tiến độ theo module</div>
+        <div id="dashModules"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:16px;">Lịch sử Simulator</div>
+        <div id="dashSimHistory" style="font-size:0.88rem;color:var(--text-secondary);">Chưa có dữ liệu. Hãy hoàn thành Mô phỏng tình huống.</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ============================================
+   DATA LAYER
+   ============================================ */
+
+// Core Messages Data - 12 principles from Brian Tracy's book
+const CORE_MESSAGES = [
+  {
+    id: 1,
+    title: "Kết thúc Giả định (Assumptive Close)",
+    summary: "Hành xử như thể khách hàng đã quyết định mua. Sử dụng ngôn ngữ và hành động thể hiện rằng việc mua hàng là điều tất yếu. Đây là kỹ thuật nền tảng mà mọi chuyên gia bán hàng cần thành thạo.",
+    example: "Thay vì hỏi 'Anh có muốn mua không?', hãy nói: 'Khi nào anh muốn được nhận hàng?' hoặc 'Anh muốn sản phẩm được gửi đến nhà riêng hay cơ quan?'",
+    reflection: "Bạn có thường xuyên sử dụng ngôn ngữ giả định khi nói chuyện với khách hàng không?",
+    application: "Trong mọi cuộc bán hàng, sau khi trình bày giá trị, hãy chuyển sang ngôn ngữ giả định. Thay vì hỏi khách có mua không, hãy hỏi về chi tiết giao hàng, màu sắc hoặc số lượng."
+  },
+  {
+    id: 2,
+    title: "Kết thúc Lựa chọn thay thế (Alternative Choice Close)",
+    summary: "Đưa ra hai lựa chọn đều dẫn đến việc mua hàng, thay vì để khách chọn giữa mua và không mua. Kỹ thuật này giúp khách hàng tập trung vào 'mua cái nào' thay vì 'có mua không'.",
+    example: "'Anh thích gói 12 tháng hay 24 tháng?' hoặc 'Anh muốn bắt đầu từ thứ Hai hay thứ Tư tuần sau?'",
+    reflection: "Khi bạn đưa ra đề nghị, bạn có tạo ra lựa chọn tích cực cho khách hàng không?",
+    application: "Luôn chuẩn bị sẵn 2 phương án cho khách. VD: Khi bán bảo hiểm, đưa ra gói bảo vệ cơ bản và gói toàn diện, cả hai đều có lợi cho khách."
+  },
+  {
+    id: 3,
+    title: "Kết thúc Tổng kết (Summary Close)",
+    summary: "Tóm tắt lại tất cả lợi ích và giá trị mà sản phẩm mang lại trước khi đề nghị mua hàng. Giúp khách hàng nhìn thấy bức tranh toàn cảnh về giá trị họ nhận được.",
+    example: "'Như vậy, anh sẽ có: tiết kiệm 30% chi phí, hỗ trợ 24/7, bảo hành 3 năm, và đào tạo miễn phí. Chúng ta bắt đầu triển khai nhé?'",
+    reflection: "Bạn có tóm tắt lợi ích trước khi đề nghị chốt đơn không? Hay bạn chỉ đề cập đến giá?",
+    application: "Trước khi chốt, liệt kê 4-6 lợi ích chính mà khách hàng sẽ nhận được. Mỗi lợi ích nên được nhấn mạnh với giọng tích cực và tự tin."
+  },
+  {
+    id: 4,
+    title: "Kết thúc Khẩn cấp (Urgency Close)",
+    summary: "Tạo lý do chính đáng để khách hàng quyết định ngay thay vì trì hoãn. Lưu ý: phải trung thực và có căn cứ thực tế, không bịa đặt sự khan hiếm giả tạo.",
+    example: "'Chương trình ưu đãi này chỉ áp dụng đến cuối tháng. Nếu anh đăng ký hôm nay, anh được miễn phí lắp đặt – tiết kiệm 2 triệu đồng.'",
+    reflection: "Bạn có tạo được cảm giác cấp bách một cách trung thực và có giá trị cho khách hàng?",
+    application: "Sử dụng khi có khuyến mãi thật, số lượng hạn chế thật hoặc giá sắp tăng. Không bao giờ tạo sự khan hiếm giả tạo – điều này phá hủy lòng tin."
+  },
+  {
+    id: 5,
+    title: "Kết thúc bằng Câu hỏi (Question Close)",
+    summary: "Sử dụng câu hỏi để dẫn dắt khách hàng đến quyết định mua. Câu hỏi đúng giúp khách hàng tự thuyết phục bản thân mà không cảm thấy bị ép buộc.",
+    example: "'Tính năng này có giải quyết được vấn đề mà anh đang gặp phải không?', 'Nếu chúng tôi đáp ứng được yêu cầu này, anh sẽ sẵn sàng tiến hành chứ?'",
+    reflection: "Bạn có sử dụng câu hỏi để giúp khách hàng tự khám phá nhu cầu của họ không?",
+    application: "Chuẩn bị chuỗi 6 câu hỏi mang lại câu trả lời 'có'. Khi khách đã nói 'có' 6 lần liên tiếp, họ sẽ rất khó từ chối ở câu hỏi thứ 7."
+  },
+  {
+    id: 6,
+    title: "Kết thúc Trực tiếp (Direct Close)",
+    summary: "Đề nghị khách hàng mua hàng một cách thẳng thắn và tự tin. Brian Tracy nhấn mạnh: đừng sợ yêu cầu khách hàng đặt hàng – đó là công việc của bạn.",
+    example: "'Anh/chị có cần sản phẩm này ngay không?', 'Tại sao anh/chị không dùng thử nhỉ?', 'Chúng ta tiến hành luôn nhé?'",
+    reflection: "Bạn có dám đề nghị khách hàng mua hàng một cách trực tiếp không? Hay bạn thường chờ đợi họ tự quyết?",
+    application: "Sau khi trình bày xong, hãy im lặng và đợi. Nếu khách nói 'Để tôi suy nghĩ', hãy đáp: 'Ngài đã có mọi thông tin cần thiết. Tại sao không quyết định ngay?'"
+  },
+  {
+    id: 7,
+    title: "Kết thúc Ngược (Reverse Close)",
+    summary: "Biến lời từ chối thành lý do để mua hàng. Khi khách nói 'Tôi không mua được', hãy đáp 'Chính vì vậy anh phải mua'. Kỹ thuật bất ngờ phá vỡ khuôn mẫu suy nghĩ.",
+    example: "Khách: 'Tôi không có tiền.' → Bạn: 'Chính vì vậy anh nên tham gia – để sau này anh không bao giờ phải nói câu này nữa.'",
+    reflection: "Bạn có sẵn sàng sử dụng phương pháp bất ngờ để thay đổi quan điểm của khách hàng?",
+    application: "Khi nghe lời từ chối phổ biến, đừng chấp nhận ngay. Hãy nói 'Chính vì vậy...' rồi giải thích tại sao đó lại là lý do để hành động ngay."
+  },
+  {
+    id: 8,
+    title: "Kết thúc Góc nhọn (Sharp Angle Close)",
+    summary: "Biến điều kiện hoặc yêu cầu của khách thành cam kết mua hàng. Khi khách đưa ra yêu cầu, hãy đáp 'Nếu chúng tôi làm được điều đó, anh sẽ đồng ý chứ?'",
+    example: "Khách: 'Tôi cần giao hàng tuần sau.' → Bạn: 'Nếu chúng tôi giao vào đầu tuần sau, anh sẽ ký hợp đồng ngay hôm nay chứ?'",
+    reflection: "Khi khách hàng đưa ra yêu cầu, bạn có tận dụng để đổi lấy cam kết mua hàng không?",
+    application: "Lập danh sách các yêu cầu phổ biến của khách hàng. Với mỗi yêu cầu, chuẩn bị sẵn câu 'Nếu chúng tôi... thì anh sẽ...' để chốt ngay."
+  },
+  {
+    id: 9,
+    title: "Xử lý phản đối – Tìm lý do thật sự",
+    summary: "Khách hàng thường không nói lý do thật sự khiến họ do dự. Nhiệm vụ của bạn là kiên nhẫn hỏi 'Còn lý do nào khác không?' cho đến khi tìm ra vấn đề cốt lõi.",
+    example: "Hỏi liên tục: 'Ngoài vấn đề này, còn điều gì khiến anh chưa quyết định?' cho đến khi khách nói 'Không, đó là lý do cuối cùng.'",
+    reflection: "Bạn có thường chấp nhận lời từ chối đầu tiên hay kiên nhẫn tìm hiểu sâu hơn?",
+    application: "Khi nhận lời từ chối, đừng phản ứng ngay. Hãy hỏi: 'Tôi hiểu. Ngoài điều này, còn điều gì khác không?' Lý do cuối cùng thường mới là lý do thật."
+  },
+  {
+    id: 10,
+    title: "Sức mạnh của Sự tự tin & Kỳ vọng tích cực",
+    summary: "Thái độ mong đợi đầy tự tin luôn đi cùng thành công. Nếu bạn tin mình sẽ bán được hàng, sự tự tin đó sẽ lan tỏa sang khách hàng và khiến họ dễ đồng ý hơn.",
+    example: "Brian Tracy kể: Khi ông tự tin nói 'Tôi sẽ không gọi lại đâu' thay vì van nài khách suy nghĩ thêm, doanh số tăng gấp 20 lần trong 1 tháng.",
+    reflection: "Mức độ tự tin của bạn ảnh hưởng thế nào đến kết quả bán hàng? Bạn có mong đợi thành công trước mỗi cuộc gặp?",
+    application: "Trước mỗi cuộc bán hàng, tự nhủ: 'Tôi sẽ bán được.' Phớt lờ sự hoài nghi ban đầu của khách hàng và tiếp tục trình bày với năng lượng tích cực."
+  },
+  {
+    id: 11,
+    title: "Xây dựng lòng tin & Sự trung thực",
+    summary: "Lòng tin là nền tảng của mọi giao dịch thành công. Khách hàng mua hàng vì họ tin tưởng người bán có thể thực hiện mọi cam kết. Sự trung thực là cách tốt nhất để làm giàu.",
+    example: "Chỉ ra điểm yếu của sản phẩm so với đối thủ – điều này nghe có vẻ ngược đời nhưng thực tế xây dựng uy tín mạnh mẽ nhất.",
+    reflection: "Bạn có luôn trung thực 100% khi giới thiệu sản phẩm? Bạn có dám nói về hạn chế của sản phẩm không?",
+    application: "Không bao giờ hứa những gì không thể thực hiện. Nếu sản phẩm có hạn chế, hãy thành thật – khách hàng sẽ tôn trọng và tin tưởng bạn hơn."
+  },
+  {
+    id: 12,
+    title: "Kết thúc Mắt xích (Chain Close)",
+    summary: "Chuỗi câu hỏi mà mỗi câu đều mang lại câu trả lời 'có', dẫn dắt khách hàng từ từ đến quyết định mua. Khi khách nói 'có' 6 lần liên tiếp, rất khó từ chối lần thứ 7.",
+    example: "'Anh có muốn tăng lợi nhuận không? – Có. Anh có muốn tiết kiệm thời gian không? – Có. Anh có muốn thử giải pháp này ngay không? – Có.'",
+    reflection: "Bạn có chuẩn bị chuỗi câu hỏi 'có' cho bài giới thiệu sản phẩm của mình chưa?",
+    application: "Thiết kế bài giới thiệu với 6-10 câu hỏi 'có'. Bắt đầu từ câu chung nhất đến cụ thể nhất. Mỗi câu 'có' gia tăng hứng thú mua hàng."
+  }
+];
+
+// Flashcards Data
+const FLASHCARDS = [
+  { front: "Assumptive Close", label: "Kỹ thuật", back: "Hành xử như thể khách đã quyết định mua. Sử dụng ngôn ngữ giả định thay vì hỏi có/không.", example: "VD: 'Anh muốn nhận hàng khi nào?' thay vì 'Anh có muốn mua không?'" },
+  { front: "Alternative Choice Close", label: "Kỹ thuật", back: "Đưa ra 2 lựa chọn đều dẫn đến mua hàng. Khách tập trung vào 'chọn cái nào' thay vì 'có mua không'.", example: "VD: 'Anh chọn gói 6 tháng hay 12 tháng?'" },
+  { front: "Tín hiệu mua: Hỏi về giá", label: "Tín hiệu mua", back: "Khi khách hỏi về giá cả, điều khoản thanh toán = họ đang nghiêm túc cân nhắc mua hàng.", example: "VD: Khách hỏi 'Có thể trả góp không?' → Đây là tín hiệu mua rõ ràng!" },
+  { front: "Tín hiệu mua: Hỏi chi tiết", label: "Tín hiệu mua", back: "Khách hỏi chi tiết về màu sắc, kích thước, giao hàng = đang hình dung mình sở hữu sản phẩm.", example: "VD: 'Sản phẩm có màu đen không?' → Khách đang nghĩ đến việc sử dụng." },
+  { front: "Sharp Angle Close", label: "Kỹ thuật", back: "Biến yêu cầu/điều kiện của khách thành cam kết: 'Nếu tôi làm được X, anh đồng ý Y chứ?'", example: "VD: Khách: 'Tôi cần giảm giá 10%' → 'Nếu giảm 10%, anh ký hợp đồng hôm nay?'" },
+  { front: "Reverse Close", label: "Kỹ thuật", back: "Nói 'Chính vì vậy anh phải mua' khi khách đưa ra lý do từ chối. Phá vỡ khuôn mẫu suy nghĩ.", example: "VD: Khách: 'Tôi không có tiền' → 'Chính vì vậy anh cần tham gia khóa học này!'" },
+  { front: "Quy tắc 80/20 trong bán hàng", label: "Nguyên tắc", back: "80% thành công bán hàng đến từ phẩm chất cá nhân, chỉ 20% từ kiến thức sản phẩm và kỹ năng.", example: "Người có thái độ tích cực, tự tin bán được nhiều hơn người chỉ giỏi kỹ thuật." },
+  { front: "Phớt lờ sự hoài nghi ban đầu", label: "Nguyên tắc", back: "Lời từ chối ban đầu là phản xạ tự nhiên, không phải quyết định thật sự. Hãy tiếp tục bình tĩnh trình bày.", example: "'Tôi không thích', 'Tôi bận' – đây là phản xạ, không phải lý do thật." },
+  { front: "Summary Close", label: "Kỹ thuật", back: "Tóm tắt tất cả lợi ích trước khi chốt. Giúp khách nhìn thấy tổng giá trị vượt xa chi phí.", example: "VD: 'Tóm lại, anh được: A, B, C, D. Chúng ta tiến hành nhé?'" },
+  { front: "Urgency Close", label: "Kỹ thuật", back: "Tạo lý do chính đáng để quyết định ngay. PHẢI trung thực – không bịa đặt sự khan hiếm.", example: "VD: 'Ưu đãi miễn phí lắp đặt chỉ đến hết tuần này – tiết kiệm 2 triệu.'" },
+  { front: "Chain Close (Mắt xích)", label: "Kỹ thuật", back: "Chuỗi câu hỏi 'có' liên tiếp → Sau 6 lần 'có', khách rất khó nói 'không'.", example: "Anh muốn tăng lợi nhuận? Có. Tiết kiệm thời gian? Có. Thử ngay? Có." },
+  { front: "Trì hoãn đề cập giá", label: "Nguyên tắc", back: "Không bao giờ nói giá trước khi trình bày giá trị. Giá mà không có ngữ cảnh giá trị = luôn 'quá đắt'.", example: "Khách hỏi giá → 'Đó là phần thú vị nhất! Cho tôi 10 phút giới thiệu trước nhé.'" },
+  { front: "Xen kẽ giá với lợi ích", label: "Kỹ thuật", back: "Đặt giá vào GIỮA phần mô tả lợi ích, không để giá đứng một mình ở cuối.", example: "VD: 'Với đào tạo miễn phí + bảo hành 3 năm, chỉ X$/tháng, kèm hỗ trợ 24/7.'" },
+  { front: "Phương pháp 100 cuộc gặp", label: "Phương pháp", back: "Đặt mục tiêu 100 cuộc gặp nhanh nhất. Không quan tâm kết quả – chỉ tập trung số lượng ban đầu.", example: "Brian Tracy: Phương pháp này loại bỏ nỗi sợ bị từ chối vì bạn chỉ đếm số lượng." },
+  { front: "Hai câu hỏi sau mỗi cuộc bán hàng", label: "Phương pháp", back: "1) 'Mình đã làm đúng chưa?' → Ghi nhớ điều tốt. 2) 'Mình cải thiện gì?' → Cải thiện liên tục.", example: "Sau mỗi cuộc gặp, ghi lại 3 điều làm tốt và 1 điều cần cải thiện." }
+];
+
+// Simulator Scenarios
+const SCENARIOS = [
+  {
+    context: "Bạn đang bán phần mềm quản lý doanh nghiệp cho giám đốc một công ty vừa. Sau buổi demo, anh ấy nói: 'Phần mềm hay đấy, để tôi suy nghĩ thêm rồi gọi lại cho bạn nhé.'",
+    question: "Bạn sẽ phản hồi thế nào?",
+    options: [
+      { text: "Dạ vâng, em sẽ gọi lại cho anh tuần sau ạ.", correct: false },
+      { text: "Anh đã có đủ thông tin để quyết định rồi. Tại sao chúng ta không tiến hành ngay nhỉ?", correct: true },
+      { text: "Nếu anh không mua bây giờ, giá sẽ tăng gấp đôi tuần sau.", correct: false },
+      { text: "Dạ, em hiểu anh cần thời gian. Em sẽ gửi thêm tài liệu qua email.", correct: false }
+    ],
+    correctIndex: 1,
+    feedback: "Đây là bài học quan trọng nhất từ Brian Tracy: Đừng chấp nhận 'để tôi suy nghĩ' – vì đó thường có nghĩa là 'tạm biệt'. Hãy tự tin đề nghị quyết định ngay. Đáp án B sử dụng kỹ thuật Direct Close đúng như Tracy đã làm khi phá kỷ lục bán hàng.",
+    wrongFeedback: "Tracy nhấn mạnh: 'Để tôi suy nghĩ' thường có nghĩa là 'Chúng ta sẽ không gặp lại nhau'. Cách tốt nhất là tự tin đề nghị quyết định ngay, không gây áp lực giả tạo."
+  },
+  {
+    context: "Khách hàng rất thích sản phẩm bạn giới thiệu nhưng nói: 'Sản phẩm tốt đấy, nhưng giá cao quá, tôi không mua được.'",
+    question: "Bạn áp dụng kỹ thuật nào?",
+    options: [
+      { text: "Giảm giá 20% ngay lập tức để chốt đơn.", correct: false },
+      { text: "'Chính vì vậy anh nên mua nó.' Rồi giải thích tại sao giá cao nhưng giá trị còn cao hơn.", correct: true },
+      { text: "Đồng ý rằng giá cao và đề nghị sản phẩm rẻ hơn.", correct: false },
+      { text: "Im lặng chờ đợi khách hàng tự thay đổi ý kiến.", correct: false }
+    ],
+    correctIndex: 1,
+    feedback: "Kỹ thuật Reverse Close! 'Chính vì vậy anh nên mua' phá vỡ khuôn mẫu suy nghĩ. Sau đó, giải thích: 'Anh muốn chất lượng tốt nhất đúng không? Anh sẽ mua nó một ngày nào đó đúng không? Vậy hãy mua hôm nay với giá tốt nhất.'",
+    wrongFeedback: "Kỹ thuật Reverse Close là vũ khí mạnh mẽ. Khi khách nói 'tôi không mua được', đáp 'chính vì vậy anh nên mua' sẽ phá vỡ rào cản tâm lý và tạo cơ hội giải thích giá trị."
+  },
+  {
+    context: "Bạn đang giới thiệu gói bảo hiểm sức khỏe. Khách hàng hỏi ngay: 'Bao nhiêu tiền một tháng?' trước khi bạn kịp trình bày lợi ích.",
+    question: "Bạn xử lý thế nào?",
+    options: [
+      { text: "Nói giá ngay vì khách hỏi thì phải trả lời.", correct: false },
+      { text: "'Đó là phần thú vị nhất! Nếu sản phẩm không phù hợp, anh không mất một xu. Cho tôi 10 phút trình bày nhé?'", correct: true },
+      { text: "Nói giá rồi ngay lập tức liệt kê tất cả tính năng.", correct: false },
+      { text: "Từ chối trả lời và nói 'Giá không quan trọng.'", correct: false }
+    ],
+    correctIndex: 1,
+    feedback: "Tracy dạy: KHÔNG BAO GIỜ đề cập giá trước khi trình bày giá trị. Khi khách chưa biết lợi ích, mọi mức giá đều 'quá cao'. Hãy trì hoãn bằng cách khéo léo và tạo sự tò mò.",
+    wrongFeedback: "Nói giá khi khách chưa hiểu giá trị = tự phá hỏng giao dịch. Tracy nhấn mạnh phải trì hoãn giá và tập trung trình bày lợi ích trước."
+  },
+  {
+    context: "Sau buổi demo, khách hàng nói: 'Tôi thích sản phẩm nhưng cần giao hàng trong 1 tuần. Mà bạn nói cần 3 tuần.'",
+    question: "Bạn sử dụng kỹ thuật nào?",
+    options: [
+      { text: "Nói 'Để tôi về hỏi công ty xem có giao nhanh được không.'", correct: false },
+      { text: "'Nếu chúng tôi giao hàng trong 1 tuần, anh sẽ ký hợp đồng ngay hôm nay chứ?'", correct: true },
+      { text: "Giải thích tại sao 3 tuần là hợp lý và thuyết phục khách chờ.", correct: false },
+      { text: "Đề nghị giảm giá 10% để bù cho thời gian chờ.", correct: false }
+    ],
+    correctIndex: 1,
+    feedback: "Sharp Angle Close! Biến yêu cầu thành cam kết. Trước khi đi giải quyết yêu cầu, hãy lấy cam kết mua hàng. Nếu khách đồng ý, bạn đã có đơn hàng trước khi rời phòng.",
+    wrongFeedback: "Đừng bao giờ đi giải quyết yêu cầu mà chưa lấy cam kết! Sharp Angle Close đảm bảo khách sẽ mua nếu bạn đáp ứng điều kiện."
+  },
+  {
+    context: "Bạn bán khóa học đào tạo kỹ năng. Khách hàng nói: 'Nghe hay nhưng tôi bận lắm, không có thời gian học.'",
+    question: "Bạn phản hồi thế nào?",
+    options: [
+      { text: "'Chính vì anh bận nên anh càng cần khóa học này – để làm việc hiệu quả hơn và tiết kiệm thời gian.'", correct: true },
+      { text: "Thông cảm và nói sẽ liên hệ lại khi khách rảnh hơn.", correct: false },
+      { text: "Đề nghị lịch học linh hoạt hơn.", correct: false },
+      { text: "Giải thích rằng mỗi ngày chỉ cần 30 phút.", correct: false }
+    ],
+    correctIndex: 0,
+    feedback: "Reverse Close hoàn hảo! 'Chính vì anh bận nên anh càng cần...' Kỹ thuật này biến lý do từ chối thành lý do mua hàng, đồng thời thể hiện bạn thực sự hiểu vấn đề của khách.",
+    wrongFeedback: "Reverse Close: Biến lời từ chối thành lý do mua hàng. 'Chính vì anh bận nên anh càng cần khóa học này' – logic không thể cưỡng lại."
+  },
+  {
+    context: "Khách hàng đã nghe hết bài giới thiệu về dịch vụ tư vấn của bạn. Họ gật đầu nhiều nhưng không đưa ra quyết định và cũng không nói lý do.",
+    question: "Bạn làm gì?",
+    options: [
+      { text: "Hỏi trực tiếp: 'Anh còn thắc mắc gì không?'", correct: false },
+      { text: "Giới thiệu lại toàn bộ sản phẩm từ đầu.", correct: false },
+      { text: "'Anh hãy đặt mình vào vị trí của tôi. Anh đã giới thiệu sản phẩm hoàn hảo mà khách không đưa ra quyết định. Anh sẽ làm gì?'", correct: true },
+      { text: "Đề nghị giảm giá để thúc đẩy quyết định.", correct: false }
+    ],
+    correctIndex: 2,
+    feedback: "Kỹ thuật 'Đổi vị trí'! Khi khách im lặng và không nói lý do, hãy nhờ họ đặt vào vị trí bạn. Điều này tạo sự đồng cảm và khiến họ phải chia sẻ mối quan tâm thật sự.",
+    wrongFeedback: "Khi khách im lặng, kỹ thuật 'Đổi vị trí' giúp phá vỡ bế tắc. Nhờ khách đặt vào vị trí bạn – họ sẽ phải nói ra lý do thật."
+  },
+  {
+    context: "Khách hàng nói: 'Sản phẩm của bạn đắt hơn hãng ABC tôi đang xem.' Bạn biết sản phẩm mình chất lượng hơn rõ ràng.",
+    question: "Cách xử lý tốt nhất?",
+    options: [
+      { text: "Nói xấu sản phẩm của đối thủ ABC.", correct: false },
+      { text: "'Đúng vậy, chúng tôi là hãng đắt nhất thị trường. Anh có muốn biết tại sao dù vậy vẫn có rất nhiều người chọn chúng tôi không?'", correct: true },
+      { text: "Đề nghị match giá với hãng ABC.", correct: false },
+      { text: "Nói rằng giá không quan trọng bằng chất lượng.", correct: false }
+    ],
+    correctIndex: 1,
+    feedback: "Tự hào về mức giá! Tracy dạy: Đừng bào chữa cho giá cao. Hãy tự hào và tạo sự tò mò: 'Anh có muốn biết tại sao...?' Sau đó trình bày giá trị vượt trội. So sánh táo với táo, không so sánh táo với cam.",
+    wrongFeedback: "Không bao giờ nói xấu đối thủ hay hạ giá vội vã. Hãy tự hào về mức giá và giải thích lý do hợp lý. 'Đắt so với cái gì?' là câu hỏi mạnh mẽ."
+  },
+  {
+    context: "Bạn đang bán dịch vụ marketing online. Khách hàng hỏi rất nhiều câu hỏi chi tiết về ROI, thời gian triển khai, case study. Đây là tín hiệu gì?",
+    question: "Bạn nhận định và hành động thế nào?",
+    options: [
+      { text: "Khách đang phản đối → Chuẩn bị đối phó.", correct: false },
+      { text: "Khách đang tò mò → Tiếp tục cung cấp thêm thông tin.", correct: false },
+      { text: "Đây là TÍN HIỆU MUA mạnh → Trả lời rồi chốt: 'Chúng ta bắt đầu từ tuần này hay tuần sau?'", correct: true },
+      { text: "Khách đang so sánh → Gửi thêm tài liệu so sánh.", correct: false }
+    ],
+    correctIndex: 2,
+    feedback: "Khi khách hỏi chi tiết = họ đang hình dung mình sử dụng sản phẩm = TÍN HIỆU MUA. Đừng bỏ lỡ! Trả lời câu hỏi rồi ngay lập tức sử dụng Alternative Choice Close.",
+    wrongFeedback: "Hỏi chi tiết về triển khai, ROI = khách đang nghiêm túc cân nhắc. Đây là tín hiệu mua mạnh, hãy chốt ngay sau khi trả lời."
+  },
+  {
+    context: "Khách hàng nói: 'Tôi cần hỏi ý kiến vợ/chồng trước khi quyết định.' Bạn cảm thấy họ thực sự thích sản phẩm.",
+    question: "Phản hồi phù hợp nhất?",
+    options: [
+      { text: "'Được rồi, anh hỏi rồi gọi lại cho tôi nhé.'", correct: false },
+      { text: "'Tôi hiểu. Giả sử vợ/chồng anh đồng ý, thì anh sẽ chọn gói nào?' Rồi hỏi: 'Hay mời anh/chị ấy đến để tôi trình bày trực tiếp?'", correct: true },
+      { text: "Nói rằng đây là quyết định cá nhân không cần hỏi ai.", correct: false },
+      { text: "Gửi tài liệu để khách mang về cho vợ/chồng xem.", correct: false }
+    ],
+    correctIndex: 1,
+    feedback: "Kỹ thuật 'Giả sử' kết hợp đề nghị trực tiếp. 'Giả sử vợ/chồng đồng ý, anh chọn gói nào?' giúp xác nhận mức độ quan tâm thật sự. Đề nghị trình bày cho cả hai cho thấy sự chuyên nghiệp.",
+    wrongFeedback: "Không bao giờ chấp nhận 'để hỏi ý kiến' mà không hành động. Dùng 'Giả sử' để xác nhận sự quan tâm hoặc đề nghị trình bày cho cả hai."
+  },
+  {
+    context: "Sau cuộc bán hàng thất bại – khách từ chối dứt khoát – bạn cảm thấy nản lòng và tự hỏi mình đã làm sai ở đâu.",
+    question: "Theo Brian Tracy, bạn nên tự hỏi mình câu gì?",
+    options: [
+      { text: "'Mình đã làm sai ở đâu?' để tránh lặp lại lỗi.", correct: false },
+      { text: "'Tại sao khách hàng không hợp tác?'", correct: false },
+      { text: "Câu 1: 'Mình đã làm đúng chưa?' và Câu 2: 'Mình có thể làm gì để cải thiện?'", correct: true },
+      { text: "'Mình có nên đổi nghề không?'", correct: false }
+    ],
+    correctIndex: 2,
+    feedback: "Hai câu hỏi thần kỳ! Tracy dạy: KHÔNG hỏi 'mình sai ở đâu' vì sẽ lập trình tiêu cực. Thay vào đó: 'Mình đã làm đúng gì?' (ghi nhớ điều tốt) + 'Mình cải thiện gì?' (hướng về tích cực).",
+    wrongFeedback: "Tracy cảnh báo: Hỏi 'mình sai ở đâu' sẽ lập trình tiêu cực. Thay vào đó: 'Mình đã làm đúng gì?' + 'Mình cải thiện gì?' – cả hai đều hướng về tích cực."
+  }
+];
+
+// Common Mistakes
+const MISTAKES = [
+  { title: "Sợ đề nghị mua hàng", desc: "Nhiều người bán hàng sợ bị từ chối nên không dám yêu cầu khách đặt hàng, chờ khách tự quyết định.", fix: "Hãy nhớ: Đề nghị mua hàng là công việc của bạn. Brian Tracy đã tăng doanh số 20 lần khi dám nói 'Tôi sẽ không gọi lại đâu.'" },
+  { title: "Nói giá quá sớm", desc: "Đề cập giá trước khi trình bày giá trị khiến mọi mức giá đều 'quá cao' trong mắt khách.", fix: "Luôn trình bày lợi ích trước, trì hoãn giá. Dùng kỹ thuật 'xen kẽ': đặt giá giữa phần mô tả lợi ích." },
+  { title: "Chấp nhận 'để tôi suy nghĩ'", desc: "Đây thường là cách nói lịch sự thay cho 'không'. Nếu chấp nhận, bạn mất cơ hội chốt.", fix: "Hỏi ngay: 'Cụ thể anh cần suy nghĩ về điều gì?' hoặc tự tin nói: 'Anh đã có đủ thông tin. Tại sao không quyết định ngay?'" },
+  { title: "Không tìm lý do từ chối thật sự", desc: "Khách hàng thường giấu lý do thật và đưa ra lý do bề mặt. Nếu không tìm ra gốc rễ, bạn không thể xử lý.", fix: "Hỏi liên tục: 'Ngoài điều này, còn lý do nào khác không?' Lý do cuối cùng thường mới là lý do thật." },
+  { title: "Tranh cãi về giá", desc: "Cố gắng chứng minh giá là 'hợp lý' hoặc 'phải chăng' chỉ khiến khách phản đối mạnh hơn.", fix: "Đồng ý với khách, rồi giải thích: 'Đúng vậy, sản phẩm không rẻ, nhưng đây là lý do...' Tự hào về mức giá cao." },
+  { title: "Nói quá nhiều, lắng nghe quá ít", desc: "Người bán trung bình nói 80% thời gian. Khách cảm thấy không được lắng nghe và mất kết nối.", fix: "Áp dụng quy tắc 70/30: Khách nói 70%, bạn nói 30%. Đặt câu hỏi mở và chăm chú lắng nghe." },
+  { title: "Không chuẩn bị kỹ", desc: "Gặp khách mà không nghiên cứu trước về họ, không chuẩn bị câu hỏi và bài giới thiệu.", fix: "Trước mỗi cuộc gặp: Nghiên cứu khách hàng, chuẩn bị 6 câu hỏi 'có', luyện tập bài giới thiệu." },
+  { title: "Bỏ qua tín hiệu mua", desc: "Khách hỏi chi tiết về giao hàng, thanh toán, màu sắc – đó là tín hiệu mua mạnh mà bạn bỏ lỡ.", fix: "Khi khách hỏi chi tiết triển khai = họ đang hình dung sở hữu sản phẩm. Chốt ngay: 'Chúng ta bắt đầu nhé?'" },
+  { title: "Hứa quá mức có thể làm", desc: "Nói quá về sản phẩm để chốt đơn, rồi không thực hiện được cam kết. Phá hủy lòng tin vĩnh viễn.", fix: "Trung thực 100%. Thà chỉ ra hạn chế sản phẩm còn hơn hứa suông. Sự trung thực xây dựng uy tín bền vững." },
+  { title: "Không follow-up sau bán hàng", desc: "Sau khi chốt đơn xong thì 'biến mất', không chăm sóc khách hàng. Mất cơ hội referral.", fix: "Liên hệ khách sau 1-3 ngày để đảm bảo họ hài lòng. Khách hài lòng = nguồn giới thiệu vô tận." },
+  { title: "Tâm lý tiêu cực trước khi gặp khách", desc: "Mong đợi tiêu cực, nghĩ 'chắc khách không mua' trước khi gặp. Sự tiêu cực lan tỏa sang khách hàng.", fix: "Trước mỗi cuộc gặp: 'Tôi SẼ bán được.' Sự tự tin tích cực ảnh hưởng mạnh đến quyết định của khách." },
+  { title: "Không học hỏi và rèn luyện", desc: "Không đọc sách, không nghe chương trình đào tạo, không thực hành kỹ năng mới. Bị đào thải.", fix: "Dành 30-60 phút mỗi sáng đọc sách bán hàng. Tracy: '50 cuốn sách/năm × 10 năm = chuyên gia hàng đầu.'" }
+];
+
+// Assessment Questions
+const ASSESS_QUESTIONS = [
+  "Tôi tự tin đề nghị khách hàng mua hàng trực tiếp",
+  "Tôi biết cách nhận diện tín hiệu mua của khách hàng",
+  "Tôi xử lý lời từ chối một cách bình tĩnh và hiệu quả",
+  "Tôi có thể sử dụng ít nhất 5 kỹ thuật chốt sale khác nhau",
+  "Tôi biết cách trì hoãn đề cập giá để trình bày giá trị trước",
+  "Tôi duy trì tâm lý tích cực trước mỗi cuộc bán hàng",
+  "Tôi lắng nghe nhiều hơn nói trong cuộc bán hàng",
+  "Tôi chuẩn bị kỹ lưỡng trước mỗi cuộc gặp khách hàng",
+  "Tôi dành thời gian đọc sách và học kỹ năng bán hàng mỗi ngày",
+  "Tôi follow-up khách hàng sau khi bán hàng thành công"
+];
+
+/* ============================================
+   STATE MANAGEMENT
+   ============================================ */
+const APP_STATE = {
+  currentPage: 'home',
+  fcIndex: 0,
+  fcFlipped: false,
+  simIndex: 0,
+  simScore: 0,
+  simAnswered: [],
+  assessScores: {},
+  theme: 'light'
+};
+
+/* ============================================
+   STORAGE MANAGER
+   ============================================ */
+const Storage = {
+  get(key, fallback = null) {
+    try {
+      const v = localStorage.getItem('bt_sales_' + key);
+      return v ? JSON.parse(v) : fallback;
+    } catch { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem('bt_sales_' + key, JSON.stringify(value)); } catch {}
+  },
+  remove(key) {
+    try { localStorage.removeItem('bt_sales_' + key); } catch {}
+  }
+};
+
+/* ============================================
+   UTILITY FUNCTIONS
+   ============================================ */
+function $(id) { return document.getElementById(id); }
+function el(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+function showPage(page) {
+  APP_STATE.currentPage = page;
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  $('page-' + page).classList.add('active');
+  document.querySelector(`.nav-item[data-page="${page}"]`).classList.add('active');
+  $('mainContent').scrollTop = 0;
+  if (page === 'dashboard') updateDashboard();
+  Storage.set('lastPage', page);
+}
+
+/* ============================================
+   THEME
+   ============================================ */
+function toggleTheme() {
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  APP_STATE.theme = isDark ? 'light' : 'dark';
+  Storage.set('theme', APP_STATE.theme);
+}
+
+/* ============================================
+   RENDER: CORE MESSAGES
+   ============================================ */
+function renderCore() {
+  const container = $('coreAccordion');
+  const opened = Storage.get('coreOpened', []);
+  container.innerHTML = CORE_MESSAGES.map((msg, i) => `
+    <div class="accordion-item ${opened.includes(msg.id) ? 'read' : ''}" id="core-${msg.id}">
+      <div class="accordion-header" onclick="toggleAccordion(${msg.id})">
+        <div class="acc-num">${i + 1}</div>
+        <div class="acc-title">${msg.title}</div>
+        <div class="acc-arrow">▼</div>
+      </div>
+      <div class="accordion-body">
+        <div class="accordion-content">
+          <p>${msg.summary}</p>
+          <div class="example-box">
+            <strong>Ví dụ thực tế</strong>
+            <p style="margin-top:6px;font-size:0.88rem;">${msg.example}</p>
+          </div>
+          <div class="reflect-box">
+            <strong>Câu hỏi phản tư</strong>
+            <p style="margin-top:6px;font-size:0.88rem;">${msg.reflection}</p>
+          </div>
+          <div style="margin-top:14px;">
+            <strong style="font-size:0.78rem;color:var(--green);text-transform:uppercase;letter-spacing:0.06em;">Ứng dụng trong bán hàng</strong>
+            <p style="margin-top:6px;font-size:0.88rem;">${msg.application}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleAccordion(id) {
+  const item = $('core-' + id);
+  const isOpen = item.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.accordion-item').forEach(a => a.classList.remove('open'));
+  if (!isOpen) {
+    item.classList.add('open');
+    // Track opened
+    let opened = Storage.get('coreOpened', []);
+    if (!opened.includes(id)) {
+      opened.push(id);
+      Storage.set('coreOpened', opened);
+    }
+  }
+  updateProgress();
+}
+
+/* ============================================
+   RENDER: ACTION TRANSFORMATION
+   ============================================ */
+function renderAction() {
+  const tabs = $('actionTabs');
+  const content = $('actionContent');
+
+  // Create tabs for ALL 12 core messages
+  const shortNames = [
+    "Giả định", "Lựa chọn", "Tổng kết", "Khẩn cấp", "Câu hỏi", "Trực tiếp",
+    "Ngược", "Góc nhọn", "Tìm lý do thật", "Tự tin & Kỳ vọng", "Lòng tin", "Mắt xích"
+  ];
+  tabs.innerHTML = CORE_MESSAGES.map((msg, i) => `
+    <button class="tab-btn ${i === 0 ? 'active' : ''}" onclick="switchActionTab(${i})">${shortNames[i]}</button>
+  `).join('');
+
+  showActionTab(0);
+}
+
+function switchActionTab(idx) {
+  document.querySelectorAll('#actionTabs .tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  showActionTab(idx);
+}
+
+function showActionTab(idx) {
+  const msg = CORE_MESSAGES[idx];
+  const checklist = Storage.get('checklist_' + msg.id, {});
+
+  const steps = getActionSteps(idx);
+  const questions = getClosingQuestions(idx);
+  const objections = getObjectionTechniques(idx);
+  const scenario = getRealWorldScenario(idx);
+
+  $('actionContent').innerHTML = `
+    <div class="card" style="margin-bottom:16px;border-left:4px solid var(--orange);">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
+        <span class="tag tag-orange">Kỹ thuật ${idx + 1}/12</span>
+      </div>
+      <div class="card-title">${msg.title}</div>
+      <p class="card-desc" style="margin-top:6px;">${msg.summary}</p>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-title" style="margin-bottom:12px;">📋 Các bước hành động</div>
+      ${steps.map((s, i) => `
+        <div class="checklist-item">
+          <div class="checklist-cb ${checklist['s'+i] ? 'checked' : ''}" onclick="toggleCheck(${msg.id},'s${i}',this)">✓</div>
+          <div class="checklist-text ${checklist['s'+i] ? 'done' : ''}">${s}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-title" style="margin-bottom:12px;">💬 Mẫu câu gợi mở để chốt sale</div>
+      ${questions.map(q => `<p style="font-size:0.88rem;padding:8px 0;border-bottom:1px solid var(--border);color:var(--text-primary);">→ "${q}"</p>`).join('')}
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-title" style="margin-bottom:12px;">🛡️ Kỹ thuật xử lý phản đối</div>
+      ${objections.map(o => `
+        <div style="padding:10px 0;border-bottom:1px solid var(--border);">
+          <div style="font-size:0.85rem;font-weight:600;color:var(--red);">Khách: "${o.obj}"</div>
+          <div style="font-size:0.85rem;color:var(--green);margin-top:4px;">→ Bạn: "${o.resp}"</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="realworld-box">
+      <div class="rw-title">🎬 Tình huống áp dụng thực tế</div>
+      <p><strong>Bối cảnh:</strong> ${scenario.context}</p>
+      <p style="margin-top:8px;"><strong>Cách áp dụng:</strong> ${scenario.application}</p>
+      <p style="margin-top:8px;"><strong>Kết quả mong đợi:</strong> ${scenario.result}</p>
+    </div>
+  `;
+}
+
+function toggleCheck(msgId, key, elem) {
+  let checklist = Storage.get('checklist_' + msgId, {});
+  checklist[key] = !checklist[key];
+  Storage.set('checklist_' + msgId, checklist);
+  elem.classList.toggle('checked');
+  elem.nextElementSibling.classList.toggle('done');
+  updateProgress();
+}
+
+function getActionSteps(idx) {
+  const allSteps = [
+    ["Trong 3 cuộc bán hàng tiếp theo, thay 'Anh có muốn mua không?' bằng 'Khi nào anh cần nhận hàng?'","Luyện tập ngôn ngữ giả định trước gương mỗi sáng","Ghi lại phản hồi của khách khi dùng kỹ thuật này","Tạo danh sách 5 câu hỏi giả định phù hợp sản phẩm của bạn"],
+    ["Chuẩn bị 2 gói sản phẩm cho mỗi cuộc bán hàng","Luyện câu 'Anh chọn A hay B?' với đồng nghiệp","Áp dụng trong 5 cuộc bán hàng liên tiếp","Đánh giá tỷ lệ chốt khi dùng kỹ thuật này"],
+    ["Liệt kê 6 lợi ích chính của sản phẩm","Tạo mẫu tóm tắt chuẩn trước khi chốt","Luyện tập trình bày tóm tắt trong 60 giây","Thực hành với 3 khách hàng thật"],
+    ["Xác định 3 lý do khẩn cấp THẬT của sản phẩm/dịch vụ","Chuẩn bị câu nói tạo urgency trung thực","KHÔNG BAO GIỜ bịa đặt sự khan hiếm giả tạo","Theo dõi hiệu quả sau 10 lần sử dụng"],
+    ["Viết ra 6 câu hỏi 'có' cho sản phẩm của bạn","Sắp xếp từ chung đến cụ thể","Luyện tập chuỗi câu hỏi với đồng nghiệp","Áp dụng và điều chỉnh dựa trên phản hồi thực tế"],
+    ["Luyện câu 'Tại sao anh không dùng thử nhỉ?' 20 lần","Thực hành im lặng sau khi đề nghị mua hàng","Ghi nhật ký: Mỗi lần dám chốt trực tiếp","Tăng dần từ 1 lần/ngày lên 5 lần/ngày"],
+    ["Lập danh sách 5 lời từ chối phổ biến nhất bạn hay gặp","Chuẩn bị câu 'Chính vì vậy anh nên...' cho mỗi lời từ chối","Luyện tập với đồng nghiệp đóng vai khách hàng","Thử áp dụng ngay trong cuộc bán hàng tiếp theo và ghi nhận kết quả"],
+    ["Liệt kê các yêu cầu/điều kiện phổ biến của khách hàng","Chuẩn bị câu 'Nếu chúng tôi... thì anh sẽ...?' cho mỗi yêu cầu","Luyện phản xạ: Nghe yêu cầu → lấy cam kết trước → rồi mới giải quyết","Theo dõi tỷ lệ chốt khi dùng Sharp Angle trong 2 tuần"],
+    ["Chuẩn bị 3 câu hỏi đào sâu: 'Còn lý do nào khác không?'","Luyện tập im lặng kiên nhẫn sau khi đặt câu hỏi","Ghi chép lại lý do thật sự của 10 khách hàng gần nhất","Tạo bảng phân loại 6 nhóm lý do từ chối và chuẩn bị phản hồi"],
+    ["Mỗi sáng đọc sách bán hàng 30 phút trước khi gặp khách","Trước mỗi cuộc gặp, tự nhủ 3 lần: 'Tôi SẼ bán được hôm nay'","Phớt lờ 100% lời từ chối ban đầu – chỉ tập trung vào tín hiệu mua","Áp dụng Phương pháp 100 cuộc gặp: Đặt mục tiêu số lượng, không quan tâm kết quả"],
+    ["Không bao giờ hứa những gì không thể thực hiện được","Chủ động nói ra 1 hạn chế của sản phẩm so với đối thủ","Luôn giữ liên lạc sau bán hàng – follow-up sau 1-3 ngày","Ghi nhận và thực hiện mọi cam kết đã hứa với khách hàng, dù nhỏ"],
+    ["Thiết kế bài giới thiệu với tối thiểu 6 câu hỏi 'có' liên tiếp","Bắt đầu từ câu chung nhất, kết thúc bằng câu cụ thể nhất","Luyện tập toàn bộ chuỗi câu hỏi cho đến khi thuần thục","Thử nghiệm với 5 khách hàng thật và ghi nhận tỷ lệ thành công"]
+  ];
+  return allSteps[idx] || allSteps[0];
+}
+
+function getClosingQuestions(idx) {
+  const allQ = [
+    ["Khi nào anh muốn được nhận hàng?","Anh muốn gửi đến địa chỉ nào?","Chúng ta bắt đầu triển khai từ thứ mấy?","Anh cần bao nhiêu đơn vị?"],
+    ["Anh thích gói 6 tháng hay 12 tháng?","Anh chọn màu xanh hay đen?","Anh muốn bắt đầu thứ Hai hay thứ Tư?","Thanh toán 1 lần hay chia đều 3 đợt?"],
+    ["Tóm lại, anh sẽ có A, B, C, D. Chúng ta tiến hành nhé?","Với tất cả lợi ích này, anh có muốn bắt đầu ngay?","Anh đã thấy giá trị rõ ràng rồi, đúng không?","Như vậy anh được: tiết kiệm X, hỗ trợ Y, bảo hành Z. Chúng ta ký nhé?"],
+    ["Chương trình ưu đãi chỉ đến cuối tháng, anh muốn đăng ký hôm nay?","Chỉ còn 3 suất cuối, anh có muốn giữ chỗ?","Nếu đăng ký hôm nay, anh tiết kiệm được X đồng.","Giá sẽ tăng Y% từ tháng sau, anh muốn chốt mức giá hiện tại?"],
+    ["Anh có muốn tăng doanh thu không?","Anh có muốn tiết kiệm thời gian không?","Nếu có giải pháp đáp ứng cả hai, anh có muốn thử ngay?","Anh có quan tâm đến giải pháp mang lại lợi nhuận cao không?"],
+    ["Tại sao anh không dùng thử nhỉ?","Chúng ta tiến hành luôn nhé?","Anh sẵn sàng bắt đầu chưa?","Anh có cần sản phẩm này ngay không?"],
+    ["Chính vì anh nói không có thời gian, nên anh càng cần giải pháp này.","Chính vì ngân sách hạn chế, nên anh không thể bỏ lỡ cơ hội tiết kiệm này.","Chính vì thị trường khó khăn, nên anh càng cần công cụ hiệu quả hơn.","Chính vì anh muốn kết quả tốt nhất, nên hãy bắt đầu ngay hôm nay."],
+    ["Nếu chúng tôi giao trong 1 tuần, anh ký hợp đồng hôm nay chứ?","Nếu chúng tôi giảm thêm 5%, anh sẵn sàng tiến hành?","Nếu chúng tôi thêm bảo hành 2 năm, anh đồng ý ngay chứ?","Nếu chúng tôi cho dùng thử 30 ngày miễn phí, anh bắt đầu luôn nhé?"],
+    ["Ngoài vấn đề này, còn điều gì khác khiến anh chưa quyết định?","Giả sử chúng tôi giải quyết được vấn đề đó, anh sẽ tiếp tục chứ?","Tôi có thể hỏi cụ thể hơn: Điều gì là quan trọng nhất với anh?","Nếu câu trả lời của tôi làm anh hài lòng, anh sẵn sàng tiếp tục chứ?"],
+    ["Tôi tin rằng sản phẩm này phù hợp với anh. Chúng ta bắt đầu nhé?","Anh đã thấy tất cả ưu điểm rồi, tại sao không thử ngay?","Nhiều khách hàng giống anh đã rất hài lòng. Anh muốn trải nghiệm tương tự?","Tôi chắc chắn anh sẽ hài lòng. Chúng ta tiến hành luôn?"],
+    ["Tôi cam kết hỗ trợ anh 100% sau khi mua. Anh yên tâm.","Đây là feedback thật từ khách hàng tương tự anh. Anh muốn xem?","Tôi muốn nói thẳng: Sản phẩm này có hạn chế X, nhưng ưu điểm Y bù đắp hoàn toàn.","Anh có thể kiểm chứng với bất kỳ khách hàng nào của chúng tôi."],
+    ["Anh có muốn tăng lợi nhuận không? Tiết kiệm chi phí? Có kết quả nhanh hơn?","Nếu có giải pháp đáp ứng tất cả, anh muốn thử ngay chứ?","Anh có đồng ý rằng đầu tư thông minh thì nên bắt đầu sớm?","Chúng ta đã thống nhất tất cả. Anh muốn bắt đầu từ bao giờ?"]
+  ];
+  return allQ[idx] || allQ[0];
+}
+
+function getObjectionTechniques(idx) {
+  const allObj = [
+    [{ obj: "Để tôi suy nghĩ thêm", resp: "Anh đã có đủ thông tin. Tại sao không quyết định ngay?" }, { obj: "Tôi chưa chắc chắn", resp: "Cụ thể anh chưa chắc về điều gì? Tôi sẽ giải đáp ngay." }, { obj: "Gọi lại tuần sau nhé", resp: "Tôi sẽ không gọi lại đâu. Anh đã thấy giá trị rồi, hãy bắt đầu ngay." }],
+    [{ obj: "Tôi không biết chọn gói nào", resp: "Hầu hết khách hàng chọn gói X vì phù hợp nhất. Anh muốn bắt đầu với gói đó?" }, { obj: "Hai gói giống nhau", resp: "Gói B có thêm tính năng Y – đó là lý do 70% khách chọn nó." }, { obj: "Tôi cần so sánh thêm", resp: "Anh muốn so sánh khía cạnh nào? Tôi có bảng so sánh chi tiết đây." }],
+    [{ obj: "Nghe nhiều quá không nhớ hết", resp: "Để tôi tóm tắt 3 điểm quan trọng nhất cho anh..." }, { obj: "Có thật không?", resp: "Đây là case study cụ thể: Khách A đã đạt được X sau Y tháng." }, { obj: "Lợi ích nghe hay nhưng chưa chắc áp dụng được", resp: "Anh thấy điểm nào phù hợp nhất? Chúng ta bắt đầu từ đó." }],
+    [{ obj: "Không vội, để sau cũng được", resp: "Chương trình ưu đãi kết thúc vào ngày X. Sau đó giá tăng Y%." }, { obj: "Khi nào cũng mua được", resp: "Đúng, nhưng hôm nay anh tiết kiệm X triệu – số tiền đó dùng được nhiều việc." }, { obj: "Tôi chờ đợt khuyến mãi sau", resp: "Đây đã là mức tốt nhất rồi. Chúng tôi không có lịch giảm thêm." }],
+    [{ obj: "Tôi đã có giải pháp rồi", resp: "Anh có hài lòng 100% với giải pháp hiện tại không?" }, { obj: "Không quan tâm", resp: "Tôi hiểu. Cho tôi hỏi: Anh có muốn tăng doanh thu không?" }, { obj: "Tôi không cần", resp: "Anh có muốn tiết kiệm thời gian và chi phí không? Có → Vậy đây là giải pháp." }],
+    [{ obj: "Tôi cần thời gian", resp: "Tôi hiểu. Cụ thể anh cần suy nghĩ về điều gì?" }, { obj: "Giá cao quá", resp: "Đúng, sản phẩm không rẻ. Nhưng đây là lý do tại sao... Anh muốn nghe không?" }, { obj: "Để hỏi sếp đã", resp: "Nếu sếp đồng ý, anh sẽ chọn gói nào? Hay mời sếp đến tôi trình bày trực tiếp?" }],
+    [{ obj: "Tôi không có tiền", resp: "Chính vì vậy anh nên tham gia – để không bao giờ phải nói câu này nữa." }, { obj: "Thị trường khó khăn", resp: "Chính vì khó khăn nên anh càng cần công cụ giúp tăng hiệu quả." }, { obj: "Bận lắm, không có thời gian", resp: "Chính vì anh bận nên anh càng cần giải pháp tiết kiệm thời gian này." }],
+    [{ obj: "Cần giao hàng nhanh hơn", resp: "Nếu giao trong 1 tuần, anh ký ngay hôm nay chứ?" }, { obj: "Giảm giá thêm được không", resp: "Nếu giảm thêm 5%, anh xác nhận đơn hàng ngay?" }, { obj: "Cần thêm tính năng X", resp: "Nếu có tính năng X, anh sẽ tiến hành luôn đúng không?" }],
+    [{ obj: "Tôi không nói lý do đâu", resp: "Hãy đặt mình vào vị trí tôi: Anh giới thiệu hoàn hảo mà khách không quyết. Anh sẽ làm gì?" }, { obj: "Nhiều lý do lắm", resp: "Ngoài lý do này, còn gì khác không? (Hỏi đến khi hết)" }, { obj: "Tôi chỉ xem thôi", resp: "Giả sử anh tìm thấy sản phẩm hoàn hảo hôm nay, anh có sẵn sàng mua không?" }],
+    [{ obj: "Chắc tôi không mua đâu", resp: "Tôi hiểu, nhiều khách cũng nói vậy lúc đầu. Cho tôi 5 phút giới thiệu nhé?" }, { obj: "Tôi ngại lắm", resp: "Ngại điều gì cụ thể? Tôi sẽ giải đáp ngay." }, { obj: "Tôi không tin vào bán hàng", resp: "Tôi tôn trọng điều đó. Anh hãy tự đánh giá – đây là case study để anh tham khảo." }],
+    [{ obj: "Nhân viên bán hàng nào cũng nói hay", resp: "Anh hoàn toàn đúng. Vì vậy tôi không chỉ nói – đây là bằng chứng thật từ khách hàng." }, { obj: "Tôi không tin sản phẩm này", resp: "Tôi hiểu. Sản phẩm có hạn chế X, nhưng ưu điểm Y đã được kiểm chứng. Anh muốn thử?" }, { obj: "Hứa thì hay, thực tế khác", resp: "Anh có thể gọi trực tiếp cho khách hàng A để xác minh. Đây là số điện thoại." }],
+    [{ obj: "Nghe nhiều quá rồi", resp: "Tóm lại chỉ 1 câu: Anh có muốn [lợi ích cụ thể] không? Có → Chúng ta bắt đầu." }, { obj: "Tôi không chắc nó phù hợp", resp: "Anh có muốn tăng lợi nhuận không? Tiết kiệm thời gian? → Cả hai đều có. Vậy thử ngay?" }, { obj: "Đắt quá", resp: "Anh muốn sản phẩm tốt nhất đúng không? Sẽ mua ngày nào đó đúng không? Vậy hôm nay là tốt nhất." }]
+  ];
+  return allObj[idx] || allObj[0];
+}
+
+function getRealWorldScenario(idx) {
+  const scenarios = [
+    { context: "Bạn là nhân viên bán ô tô. Khách hàng đã lái thử và rất thích chiếc xe. Họ đứng nhìn xe với ánh mắt thích thú.", application: "Nói: 'Anh muốn nhận xe cuối tuần này hay đầu tuần sau? Chúng tôi có dịch vụ giao tận nhà.' – Không hỏi 'Anh có muốn mua không?'", result: "Khách hàng bắt đầu nghĩ về logistics thay vì có/không → tỷ lệ chốt tăng 40-60%." },
+    { context: "Bạn bán gói phần mềm CRM cho doanh nghiệp nhỏ. Khách quan tâm nhưng chưa quyết.", application: "Nói: 'Anh muốn dùng gói Starter cho 5 người hay gói Pro cho 15 người? Cả hai đều bao gồm đào tạo miễn phí.'", result: "Khách tập trung so sánh 2 gói thay vì cân nhắc mua hay không. Quyết định nhanh hơn 2-3 lần." },
+    { context: "Bạn bán dịch vụ marketing cho quán cà phê mới mở. Đã trình bày xong tất cả.", application: "Nói: 'Tóm lại, anh sẽ có: thiết kế logo, 30 bài social media/tháng, chạy ads Facebook, báo cáo weekly, và hotline hỗ trợ 24/7. Mình bắt đầu từ tuần sau nhé?'", result: "Khách nhìn thấy toàn bộ giá trị gói lại → cảm thấy 'được nhiều quá' → dễ đồng ý." },
+    { context: "Bạn bán khóa học online. Đang có đợt early-bird giảm 40% cho 50 người đầu tiên, thật sự chỉ còn 8 suất.", application: "Nói: 'Giá early-bird 2.9 triệu thay vì 4.9 triệu, chỉ còn 8 suất cuối. Nếu đăng ký hôm nay, anh tiết kiệm 2 triệu.' – Trung thực 100%.", result: "Sự khan hiếm THẬT tạo động lực quyết định ngay. Khách hàng cảm ơn vì đã thông báo sớm." },
+    { context: "Bạn bán bảo hiểm nhân thọ. Cần dẫn dắt khách đi đến quyết định từng bước.", application: "Hỏi chuỗi: 'Anh muốn bảo vệ gia đình đúng không? → Có. Nếu xảy ra rủi ro, anh muốn gia đình ổn định? → Có. Anh có muốn xem giải pháp phù hợp nhất? → Có.'", result: "Sau 6 câu 'có', khách gần như không thể nói 'không' khi bạn đề nghị ký hợp đồng." },
+    { context: "Bạn bán thiết bị văn phòng. Khách đã xem hết demo, gật đầu liên tục nhưng không chủ động nói mua.", application: "Nói thẳng: 'Anh thấy sản phẩm phù hợp không? → Có → Tại sao anh không dùng thử nhỉ?' Rồi IM LẶNG chờ.", result: "Im lặng tạo áp lực tự nhiên. 70% khách sẽ nói 'Được, cho tôi mua' trong vòng 10 giây." },
+    { context: "Bạn bán khóa đào tạo kỹ năng lãnh đạo cho quản lý cấp trung. Họ nói: 'Công ty không có budget năm nay.'", application: "Đáp: 'Chính vì công ty chưa đầu tư vào đào tạo lãnh đạo nên hiệu suất chưa đạt kỳ vọng. Đây là lý do anh cần khóa học này – để tạo ra budget cho năm sau.'", result: "Lý luận đảo ngược phá vỡ rào cản tâm lý. Khách nhận ra lý do từ chối chính là lý do cần mua." },
+    { context: "Bạn bán hệ thống ERP cho nhà máy sản xuất. Khách nói: 'Tôi cần bản demo chạy thử 2 tuần trước khi quyết.'", application: "Đáp ngay: 'Nếu chúng tôi cho dùng thử miễn phí 2 tuần và anh hài lòng với kết quả, anh sẽ ký hợp đồng 3 năm chứ?'", result: "Lấy cam kết TRƯỚC khi giải quyết yêu cầu. Nếu khách đồng ý → bạn đã chốt. Nếu không → tìm lý do thật." },
+    { context: "Bạn bán dịch vụ tư vấn tài chính. Khách gật gù nhưng không nói lý do chưa ký. Bạn đã thử nhiều cách.", application: "Nói: 'Anh ơi, hãy đặt mình vào vị trí tôi. Tôi đã trình bày mọi thứ, anh có vẻ thích nhưng không quyết định cũng không nói lý do. Anh sẽ làm gì?' Rồi hỏi: 'Chúng ta đang nói về vấn đề tài chính đúng không?'", result: "Kỹ thuật 'Đổi vị trí' + gợi ý lý do. Khách sẽ phải thừa nhận mối quan tâm thật sự." },
+    { context: "Bạn mới vào nghề bán hàng 3 tháng. Sáng nay bạn phải gặp giám đốc một công ty lớn và rất hồi hộp.", application: "Dậy sớm 1h đọc sách bán hàng. Trước khi vào phòng họp, tự nhủ 3 lần: 'Tôi SẼ bán được. Khách hàng cần sản phẩm này.' Phớt lờ mọi từ chối ban đầu.", result: "Sự tự tin lan tỏa. Brian Tracy: Thu nhập tăng 20 lần trong 1 tháng khi ông thay đổi tâm lý từ sợ hãi sang tự tin." },
+    { context: "Bạn bán dịch vụ bảo trì IT. Khách hàng cũ giới thiệu bạn đến gặp đối tác mới. Đây là cơ hội lớn.", application: "Mở đầu: 'Anh Minh đã dùng dịch vụ 2 năm và rất hài lòng. Anh có thể gọi anh Minh xác minh bất cứ lúc nào.' Không nói quá, chỉ ra cả hạn chế: 'Thời gian phản hồi trung bình 4h, không phải tức thì.'", result: "Sự trung thực xây dựng lòng tin ngay lập tức. Khách đánh giá cao sự thẳng thắn hơn bất kỳ lời hứa nào." },
+    { context: "Bạn bán phần mềm kế toán cho chuỗi nhà hàng. Chủ chuỗi đã gặp 3 nhà cung cấp khác trước bạn.", application: "Hỏi chuỗi: 'Anh có muốn quản lý tài chính dễ hơn? – Có. Tiết kiệm thời gian? – Có. Giảm sai sót? – Có. Có báo cáo tự động? – Có. Tích hợp POS sẵn? – Có. Vậy anh muốn dùng thử ngay?'", result: "Sau 5-6 câu 'có' liên tiếp, câu hỏi cuối cùng gần như chỉ có 1 câu trả lời. Chốt đơn dễ dàng." }
+  ];
+  return scenarios[idx] || scenarios[0];
+}
+
+/* ============================================
+   RENDER: FLASHCARDS
+   ============================================ */
+let fcOrder = [];
+
+function renderFlashcards() {
+  fcOrder = FLASHCARDS.map((_, i) => i);
+  APP_STATE.fcIndex = 0;
+  APP_STATE.fcFlipped = false;
+  showFlashcard();
+}
+
+function showFlashcard() {
+  const idx = fcOrder[APP_STATE.fcIndex];
+  const fc = FLASHCARDS[idx];
+  $('fcLabel').textContent = fc.label;
+  $('fcTitle').textContent = fc.front;
+  $('fcExplain').textContent = fc.back;
+  $('fcExample').textContent = fc.example;
+  $('fcCounter').textContent = `${APP_STATE.fcIndex + 1} / ${FLASHCARDS.length}`;
+  if (APP_STATE.fcFlipped) {
+    $('flashcard').classList.remove('flipped');
+    APP_STATE.fcFlipped = false;
+  }
+  // Track viewed
+  let viewed = Storage.get('fcViewed', []);
+  if (!viewed.includes(idx)) { viewed.push(idx); Storage.set('fcViewed', viewed); }
+  updateProgress();
+}
+
+function flipCard() {
+  APP_STATE.fcFlipped = !APP_STATE.fcFlipped;
+  $('flashcard').classList.toggle('flipped');
+}
+
+function nextCard() {
+  APP_STATE.fcIndex = (APP_STATE.fcIndex + 1) % FLASHCARDS.length;
+  showFlashcard();
+}
+
+function prevCard() {
+  APP_STATE.fcIndex = (APP_STATE.fcIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+  showFlashcard();
+}
+
+function shuffleCards() {
+  for (let i = fcOrder.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcOrder[i], fcOrder[j]] = [fcOrder[j], fcOrder[i]];
+  }
+  APP_STATE.fcIndex = 0;
+  showFlashcard();
+}
+
+/* ============================================
+   RENDER: SIMULATOR
+   ============================================ */
+function renderSimulator() {
+  APP_STATE.simIndex = 0;
+  APP_STATE.simScore = 0;
+  APP_STATE.simAnswered = Storage.get('simAnswered', []);
+  showScenario();
+}
+
+function showScenario() {
+  const idx = APP_STATE.simIndex;
+  const sc = SCENARIOS[idx];
+  const answered = APP_STATE.simAnswered[idx];
+
+  $('simCounter').textContent = `Tình huống ${idx + 1} / ${SCENARIOS.length}`;
+  $('simProgress').style.width = ((idx + 1) / SCENARIOS.length * 100) + '%';
+
+  // Calculate score from answered
+  let score = 0, total = 0;
+  APP_STATE.simAnswered.forEach((a, i) => {
+    if (a !== undefined) {
+      total++;
+      if (a === SCENARIOS[i].correctIndex) score++;
+    }
+  });
+  $('simScore').textContent = `Điểm: ${score}/${total}`;
+
+  $('simContent').innerHTML = `
+    <div class="sim-scenario">
+      <div style="margin-bottom:12px;"><span class="tag tag-orange">Tình huống ${idx + 1}</span></div>
+      <div class="sim-context">${sc.context}</div>
+      <div class="sim-question">${sc.question}</div>
+      <div class="sim-options">
+        ${sc.options.map((opt, i) => {
+          let cls = 'sim-option';
+          if (answered !== undefined) {
+            cls += ' disabled';
+            if (i === sc.correctIndex) cls += ' correct';
+            else if (i === answered && i !== sc.correctIndex) cls += ' wrong';
+          }
+          return `<div class="${cls}" onclick="selectOption(${idx},${i})">
+            <div class="opt-letter">${String.fromCharCode(65 + i)}</div>
+            <div>${opt.text}</div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="sim-feedback ${answered !== undefined ? 'show' : ''} ${answered === sc.correctIndex ? 'correct-fb' : 'wrong-fb'}" id="simFeedback-${idx}">
+        ${answered !== undefined ? (answered === sc.correctIndex ? '✅ <strong>Chính xác!</strong> ' + sc.feedback : '❌ <strong>Chưa chính xác.</strong> ' + sc.wrongFeedback) : ''}
+      </div>
+    </div>
+  `;
+
+  // Show/hide nav buttons
+  $('simPrevBtn').style.display = idx > 0 ? 'inline-flex' : 'none';
+  $('simNextBtn').style.display = (answered !== undefined && idx < SCENARIOS.length - 1) ? 'inline-flex' : 'none';
+  $('simResetBtn').style.display = (idx === SCENARIOS.length - 1 && answered !== undefined) ? 'inline-flex' : 'none';
+}
+
+function selectOption(scIdx, optIdx) {
+  if (APP_STATE.simAnswered[scIdx] !== undefined) return;
+  APP_STATE.simAnswered[scIdx] = optIdx;
+  Storage.set('simAnswered', APP_STATE.simAnswered);
+  if (optIdx === SCENARIOS[scIdx].correctIndex) APP_STATE.simScore++;
+  showScenario();
+  updateProgress();
+}
+
+function nextScenario() {
+  if (APP_STATE.simIndex < SCENARIOS.length - 1) {
+    APP_STATE.simIndex++;
+    showScenario();
+  }
+}
+
+function prevScenario() {
+  if (APP_STATE.simIndex > 0) {
+    APP_STATE.simIndex--;
+    showScenario();
+  }
+}
+
+function resetSimulator() {
+  APP_STATE.simAnswered = [];
+  APP_STATE.simScore = 0;
+  APP_STATE.simIndex = 0;
+  Storage.set('simAnswered', []);
+  showScenario();
+  updateProgress();
+}
+
+/* ============================================
+   RENDER: MISTAKES
+   ============================================ */
+function renderMistakes() {
+  $('mistakesGrid').innerHTML = MISTAKES.map((m, i) => `
+    <div class="mistake-card">
+      <div class="mistake-num">${i + 1}</div>
+      <div class="mistake-title">${m.title}</div>
+      <div class="mistake-desc">${m.desc}</div>
+      <div class="mistake-fix">✅ ${m.fix}</div>
+    </div>
+  `).join('');
+}
+
+/* ============================================
+   RENDER: SCRIPT BUILDER
+   ============================================ */
+function renderScripts() {
+  const scripts = Storage.get('scripts', []);
+  $('scriptList').innerHTML = scripts.length === 0
+    ? '<p style="font-size:0.88rem;color:var(--text-secondary);text-align:center;padding:24px;">Chưa có kịch bản nào. Hãy tạo kịch bản đầu tiên!</p>'
+    : scripts.map((s, i) => `
+      <div class="script-item">
+        <div class="script-item-header">
+          <div class="script-item-title">${s.title}</div>
+          <div class="script-item-date">${s.type} • ${s.date}</div>
+        </div>
+        <div class="script-item-body">${s.body}</div>
+        <div class="script-item-actions">
+          <button class="btn btn-ghost btn-sm" onclick="deleteScript(${i})">🗑️ Xóa</button>
+        </div>
+      </div>
+    `).join('');
+}
+
+function saveScript() {
+  const title = $('scriptTitle').value.trim();
+  const type = $('scriptType').value;
+  const body = $('scriptBody').value.trim();
+  if (!title || !body) { alert('Vui lòng nhập đầy đủ tên và nội dung kịch bản.'); return; }
+  let scripts = Storage.get('scripts', []);
+  scripts.unshift({ title, type, body, date: new Date().toLocaleDateString('vi-VN') });
+  Storage.set('scripts', scripts);
+  $('scriptTitle').value = '';
+  $('scriptBody').value = '';
+  renderScripts();
+  updateProgress();
+}
+
+function deleteScript(idx) {
+  let scripts = Storage.get('scripts', []);
+  scripts.splice(idx, 1);
+  Storage.set('scripts', scripts);
+  renderScripts();
+}
+
+/* ============================================
+   RENDER: ASSESSMENT
+   ============================================ */
+function renderAssess() {
+  APP_STATE.assessScores = Storage.get('assessScores', {});
+  $('assessQuestions').innerHTML = ASSESS_QUESTIONS.map((q, i) => `
+    <div class="assess-question">
+      <div class="assess-q-text">${i + 1}. ${q}</div>
+      <div class="assess-scale">
+        ${[1,2,3,4,5].map(n => `
+          <button class="assess-scale-btn ${APP_STATE.assessScores[i] === n ? 'selected' : ''}"
+                  onclick="setAssessScore(${i},${n})">${n}</button>
+        `).join('')}
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:0.72rem;color:var(--text-secondary);margin-top:4px;">
+        <span>Rất thấp</span><span>Rất cao</span>
+      </div>
+    </div>
+  `).join('');
+  $('assessResult').style.display = 'none';
+}
+
+function setAssessScore(qIdx, score) {
+  APP_STATE.assessScores[qIdx] = score;
+  Storage.set('assessScores', APP_STATE.assessScores);
+  // Update UI
+  const btns = $('assessQuestions').querySelectorAll(`.assess-question:nth-child(${qIdx + 1}) .assess-scale-btn`);
+  btns.forEach((b, i) => b.classList.toggle('selected', i + 1 === score));
+  updateProgress();
+}
+
+function showAssessResult() {
+  const scores = APP_STATE.assessScores;
+  const answered = Object.keys(scores).length;
+  if (answered < ASSESS_QUESTIONS.length) {
+    alert(`Vui lòng trả lời tất cả ${ASSESS_QUESTIONS.length} câu hỏi.`);
+    return;
+  }
+  const total = Object.values(scores).reduce((a, b) => a + b, 0);
+  const max = ASSESS_QUESTIONS.length * 5;
+  const pct = Math.round(total / max * 100);
+
+  let level, color, advice;
+  if (pct >= 80) { level = 'Chuyên gia'; color = 'var(--green)'; advice = 'Bạn có nền tảng rất vững! Hãy tiếp tục rèn luyện và mentor cho người khác.'; }
+  else if (pct >= 60) { level = 'Khá tốt'; color = 'var(--blue)'; advice = 'Bạn đang trên đường đúng. Tập trung vào các kỹ năng yếu nhất để nâng cấp toàn diện.'; }
+  else if (pct >= 40) { level = 'Trung bình'; color = 'var(--orange)'; advice = 'Bạn cần luyện tập nhiều hơn. Hãy tập trung vào Simulator và đọc lại các nguyên lý cốt lõi.'; }
+  else { level = 'Cần cải thiện'; color = 'var(--red)'; advice = 'Đừng nản! Hãy bắt đầu từ Module 1 và thực hành mỗi ngày. Mỗi chuyên gia đều bắt đầu từ đây.'; }
+
+  Storage.set('assessResult', { total, pct, level });
+
+  $('assessResult').style.display = 'block';
+  $('assessResult').innerHTML = `
+    <div class="assess-result">
+      <div class="assess-score-circle" style="border-color:${color}">
+        <div class="assess-score-num" style="color:${color}">${total}</div>
+        <div class="assess-score-max">/ ${max}</div>
+      </div>
+      <div class="assess-score-label" style="color:${color}">${level}</div>
+      <p style="font-size:0.92rem;color:var(--text-secondary);max-width:500px;margin:12px auto 24px;">${advice}</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        ${ASSESS_QUESTIONS.map((q, i) => `
+          <div style="text-align:center;">
+            <div style="font-size:1.3rem;font-weight:800;color:${scores[i] >= 4 ? 'var(--green)' : scores[i] >= 3 ? 'var(--orange)' : 'var(--red)'};">${scores[i]}</div>
+            <div style="font-size:0.65rem;color:var(--text-secondary);max-width:80px;">Câu ${i + 1}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function resetAssess() {
+  APP_STATE.assessScores = {};
+  Storage.remove('assessScores');
+  Storage.remove('assessResult');
+  renderAssess();
+}
+
+/* ============================================
+   DASHBOARD
+   ============================================ */
+function updateDashboard() {
+  // Techniques learned
+  const coreOpened = Storage.get('coreOpened', []);
+  $('dashLearned').textContent = coreOpened.length + '/12';
+
+  // Sim score
+  const simAns = Storage.get('simAnswered', []);
+  let simCorrect = 0, simTotal = 0;
+  simAns.forEach((a, i) => { if (a !== undefined) { simTotal++; if (a === SCENARIOS[i].correctIndex) simCorrect++; }});
+  $('dashSimScore').textContent = simTotal > 0 ? Math.round(simCorrect / simTotal * 100) + '%' : '–';
+
+  // Checklist
+  let totalChecks = 0, doneChecks = 0;
+  for (let i = 0; i < 12; i++) {
+    const cl = Storage.get('checklist_' + CORE_MESSAGES[i].id, {});
+    totalChecks += 4;
+    doneChecks += Object.values(cl).filter(Boolean).length;
+  }
+  $('dashChecklist').textContent = totalChecks > 0 ? Math.round(doneChecks / totalChecks * 100) + '%' : '0%';
+
+  // Confidence
+  const assessResult = Storage.get('assessResult', null);
+  $('dashConfidence').textContent = assessResult ? assessResult.level : '–';
+
+  // Modules progress
+  const fcViewed = Storage.get('fcViewed', []);
+  const scripts = Storage.get('scripts', []);
+
+  const modules = [
+    { name: 'Nguyên lý cốt lõi', done: coreOpened.length, total: 12 },
+    { name: 'Hành động thực chiến', done: doneChecks, total: totalChecks || 48 },
+    { name: 'Mô phỏng tình huống', done: simTotal, total: 10 },
+    { name: 'Flashcards', done: fcViewed.length, total: FLASHCARDS.length },
+    { name: 'Tự đánh giá', done: assessResult ? 1 : 0, total: 1 },
+    { name: 'Kịch bản cá nhân', done: Math.min(scripts.length, 3), total: 3 }
+  ];
+
+  $('dashModules').innerHTML = modules.map(m => `
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+      <div style="width:160px;font-size:0.85rem;font-weight:600;color:var(--text-heading);">${m.name}</div>
+      <div class="progress-bar" style="flex:1;">
+        <div class="progress-fill" style="width:${Math.round(m.done / m.total * 100)}%"></div>
+      </div>
+      <div style="font-size:0.82rem;font-weight:600;color:var(--text-secondary);width:50px;text-align:right;">${m.done}/${m.total}</div>
+    </div>
+  `).join('');
+
+  // Sim history
+  if (simTotal > 0) {
+    $('dashSimHistory').innerHTML = `
+      <p style="margin-bottom:12px;">Đã hoàn thành ${simTotal}/${SCENARIOS.length} tình huống. Đúng: ${simCorrect}/${simTotal} (${Math.round(simCorrect/simTotal*100)}%)</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        ${simAns.map((a, i) => {
+          if (a === undefined) return `<div style="width:32px;height:32px;border-radius:50%;background:var(--bg-primary);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.72rem;color:var(--text-secondary);">${i+1}</div>`;
+          const ok = a === SCENARIOS[i].correctIndex;
+          return `<div style="width:32px;height:32px;border-radius:50%;background:${ok ? 'var(--green)' : 'var(--red)'};color:var(--white);display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;">${i+1}</div>`;
+        }).join('')}
+      </div>
+    `;
+  }
+}
+
+/* ============================================
+   PROGRESS UPDATE
+   ============================================ */
+function updateProgress() {
+  const coreOpened = Storage.get('coreOpened', []);
+  const fcViewed = Storage.get('fcViewed', []);
+  const simAns = Storage.get('simAnswered', []);
+  const scripts = Storage.get('scripts', []);
+  const assessResult = Storage.get('assessResult', null);
+
+  let totalChecks = 0, doneChecks = 0;
+  for (let i = 0; i < 12; i++) {
+    const cl = Storage.get('checklist_' + CORE_MESSAGES[i].id, {});
+    totalChecks += 4;
+    doneChecks += Object.values(cl).filter(Boolean).length;
+  }
+
+  const totalParts = 12 + 48 + FLASHCARDS.length + SCENARIOS.length + 1 + 3;
+  const doneParts = coreOpened.length + doneChecks + fcViewed.length + simAns.filter(a => a !== undefined).length + (assessResult ? 1 : 0) + Math.min(scripts.length, 3);
+  const pct = Math.round(doneParts / totalParts * 100);
+
+  $('statProgress').textContent = pct + '%';
+  Storage.set('progress', pct);
+}
+
+/* ============================================
+   INIT
+   ============================================ */
+function init() {
+  // Load theme
+  const savedTheme = Storage.get('theme', 'light');
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  APP_STATE.theme = savedTheme;
+
+  // Render all modules
+  renderCore();
+  renderAction();
+  renderFlashcards();
+  renderSimulator();
+  renderMistakes();
+  renderScripts();
+  renderAssess();
+  updateProgress();
+
+  // Restore last page
+  const lastPage = Storage.get('lastPage', 'home');
+  showPage(lastPage);
+}
+
+// Run on load
+init();
+</script>
+</body>
+</html>
